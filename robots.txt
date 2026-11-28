@@ -1,0 +1,1 @@
+Sitemap: https://hadley.github.io/modern-pkg-dev/sitemap.xml
