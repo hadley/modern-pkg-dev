@@ -2,7 +2,7 @@
 title: "Intro to Posit Assistant"
 format:
   revealjs:
-    footer: "[pos.it/modern-r-workflow](../../index.html)"
+    footer: "[hadley.github.io/modern-pkg-dev](../../index.html)"
 ---
 
 ##

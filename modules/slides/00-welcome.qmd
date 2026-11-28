@@ -2,84 +2,14 @@
 title: "Welcome"
 format:
   revealjs:
-    footer: "[pos.it/modern-r-workflow](../../index.html)"
+    footer: "[hadley.github.io/modern-pkg-dev](../../index.html)"
 ---
 
-## {.center}
+## Welcome to Modern Package Development
 
-::: {.r-fit-text}
-[pos.it/modern-r-workflow](https://pos.it/modern-r-workflow)
-:::
-
-## Welcome to Our Modern R Workflow
-
-* <https://pos.it/modern-r-workflow>
-
-::: columns
-::: {.column width="50%"}
-
-<center>
-
-### <i class="fa fa-wifi"></i>
-
-Wi-Fi network name
-
-`Posit Conf 2026`
-
-</center>
-
-:::
-
-::: {.column width="50%"}
-
-<center>
-
-### <i class="fa fa-key"></i>
-
-Wi-Fi password
-
-`conf2026`
-
-</center>
-
-:::
-:::
-
+* <https://hadley.github.io/modern-pkg-dev>
 * Please make sure you can see the slides
-* And you're ready to with Posit Assistant and a posit.ai account
-
-## Venue information
-
--   Meditation/Prayer Room: Room 332
-
--   Mother's Room: Room 333
-
--   Speaker's Lounge: Room 334
-
--   Gender-neutral bathrooms: 4th floor, one on either side of ballroom
-
-## Workshop policies
-
--   Please review the posit::conf code of conduct, which applies to all workshops: <https://posit.co/code-of-conduct>
-
--   The Code of Conduct site has info on how to report a problem (in person, email, phone)
-
--   Please do not photograph people wearing red lanyards
-
-## Who are your TAs?
-
--   Julia Silge
--   Katie Masiello
--   Simon Couch
--   Thomas Pedersen
-
-## Join us on Discord
-
-Join the posit::conf Discord server:\
-[pos.it/joinconf26](https://pos.it/joinconf26)
-
-Then head to the workshop channel:\
-[#workshop-modern-r-workflow](https://discord.com/channels/1381993558437007490/1532807523524939927)
+* And you have Positron and 
 
 ##  {.center}
 
