@@ -33,7 +33,7 @@ website:
       - text: "---"
       - href: slides/00-welcome.qmd
       - href: slides/01-intro-ai.qmd
-      - href: slides/02-agent-explainer.qmd
+      - href: slides/02-ai-for-package-development.qmd
       - href: slides/03-agent-instructions.qmd
       - href: slides/04-workflow.qmd
       - href: slides/05-best-practices-feedback-loop.qmd
