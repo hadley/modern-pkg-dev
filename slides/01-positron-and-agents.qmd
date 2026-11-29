@@ -2,7 +2,7 @@
 title: "Positron and Agents"
 format:
   revealjs:
-    footer: "[hadley.github.io/modern-pkg-dev](../../index.html)"
+    footer: "[hadley.github.io/modern-pkg-dev](../index.html)"
 ---
 
 # Model context
@@ -23,11 +23,11 @@ format:
 
 ## The **Pareto frontier**: no model is better for cheaper
 
-![](images/data-science-task-frontier.DmcJx3kG_Z21jjl8.svg)
+![](/images/data-science-task-frontier.DmcJx3kG_Z21jjl8.svg)
 
 ## But **benchmaxxing** erodes trust
 
-![](images/Screenshot-2026-11-10-at-08.28.52.png)
+![](/images/Screenshot-2026-11-10-at-08.28.52.png)
 
 https://maxxbench.unlap.ai/research/why-maxxbench/
 

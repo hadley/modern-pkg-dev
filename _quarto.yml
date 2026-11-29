@@ -32,13 +32,12 @@ website:
         text: Home
       - href: setup.qmd
       - text: "---"
-      - href: modules/slides/00-welcome.qmd
-      - href: modules/01-positron-tour.qmd
-      - href: modules/slides/01-positron-and-agents.qmd
-      - href: modules/slides/02-agent-explainer.qmd
-      - href: modules/slides/03-agent-instructions.qmd
-      - href: modules/slides/04-workflow.qmd
-      - href: modules/slides/05-best-practices-feedback-loop.qmd
+      - href: slides/00-welcome.qmd
+      - href: slides/01-positron-and-agents.qmd
+      - href: slides/02-agent-explainer.qmd
+      - href: slides/03-agent-instructions.qmd
+      - href: slides/04-workflow.qmd
+      - href: slides/05-best-practices-feedback-loop.qmd
 
 format:
   html:

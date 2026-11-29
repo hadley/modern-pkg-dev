@@ -2,7 +2,7 @@
 title: "Welcome"
 format:
   revealjs:
-    footer: "[hadley.github.io/modern-pkg-dev](../../index.html)"
+    footer: "[hadley.github.io/modern-pkg-dev](../index.html)"
 ---
 
 ## Welcome to Modern Package Development
