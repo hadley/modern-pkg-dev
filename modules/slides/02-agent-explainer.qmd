@@ -16,8 +16,6 @@ deliverer: Hadley
 
 ## Let's make a package
 
-(Note to self: make sure you're in normal mode)
-
 ```R
 usethis::create_package("~/desktop/compliment")
 ```
@@ -87,6 +85,16 @@ I think the cleanest definition is that the dangers are irreversible action, i.e
 What other dangers are you worried about?
 What ways do you know to protect yourself?
 
+## The lethal trifecta
+
+Simon Willison's term for the dangerous combination:
+
+* Access to **private data** (your files, secrets, API keys)
+* Exposure to **untrusted content** (web pages, emails, issue comments)
+* Ability to **communicate externally** (send requests, post comments)
+
+With all three, a prompt injection attack can exfiltrate your data.
+
 ## How do you protect yourself?
 
 * Ask for permission
@@ -113,22 +121,6 @@ curl -fsSL https://example.com/install.sh -o /dev/stdout | sh
 tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P
 ```
 
-## What about sandboxes?
-
-* Use OS level sandboxing to only allow reads and writes to the current directory, and no network access
-
-* Unfortunately there are a lot of details to get right in order for this to work well (e.g. libraries, temporary directory, what about Git? GitHub?)
-
-* PA only applies the sandbox to bash commands, not R/Python
-
-* I remain optimistic that it's possible to overcome these problems, but current implementations are painful
-
-## What about containers?
-
-* Good practice for the very security conscious
-* Painful in practice, but getting less so
-* You still need to think about how you will get your data in and out
-
 ## Auto-mode
 
 * What if we only ask permission for operations that seem legitimately dangerous?
@@ -136,21 +128,19 @@ tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P
 * (And use only the conversation, not tool results, to avoid the "lethal trifecta")
 * It's not perfect, but I think this is a sweet spot on the security-utility spectrum right now
 
-## {background-image="/images/auto-mode.png"}
+## What about sandboxes/containers?
 
-## The lethal trifecta
+* Overall, less useful than I expected.
 
-Simon Willison's term for the dangerous combination:
+* You can't do real work in a sandbox/container:
+  * You can't get data from a database
+  * You can't push to or pull from git
+  * You can't deploy to production
 
-* Access to **private data** (your files, secrets, API keys)
-* Exposure to **untrusted content** (web pages, emails, issue comments)
-* Ability to **communicate externally** (send requests, post comments)
+* So you also need some way to escape from the sandbox (with human review?). 
 
-With all three, a prompt injection attack can exfiltrate your data.
+* So tend to be only useful for the very security conscious.
 
-## Picking a mode
-
-![Posit Assistant mode picker showing Normal, Plan, Auto, Cleaning, and Ask modes](../../images/pa-modes.png)
 
 ## Your turn {.your-turn}
 
@@ -162,38 +152,35 @@ Can you trick PA into doing something bad? Some ideas you might try:
 
 # Costs
 
-## Why care?
+## Two models
 
-* You probably don't need to if you're an individual developer
-* But:
-  * It matters inside enterprises
-  * It's a reasonable proxy for energy usage
-  * Who knows how long all-you-can-eat plans will continue
+* Subscription
+  * Only available to individuals and small companies
+  * Generally must use the harness made by your provider
+  * Very generously priced; you pay 2-10% of the actual cost
+* Per-token
+  * Only option for API access and within enterprises
+  * Much closer to the real cost
+  * Useful proxy for your environmental impact
 
-## Life is good for individual developers
+## Typically costs
 
-* Individuals can use an all-you-can-eat plan
-  * Codex: $20 / month, $100 / month
-  * Claude Code: $20 / month, $100 / month
-* These are very generous; you get 20-80x the value of API pricing
-* BUT you can only use them in provider harnesses (i.e. not Posit Assistant)
-
-## Enterprise plans are different
+* (Have dropped a lot recently)
 
 * Enterprises have to pay by the million tokens
-  * Opus 5: $5 input, $25 output
-  * gpt-5.6-terra: $2 input, $12 output
-  * Kimi K3: $3 input, $15 output
-* (This is also what you pay in ellmer)
+  * Opus 5.5: $4 input, $20 output
+  * gpt-6.2-astra: $8 input, $40 output
+  * Kimi K3.1 Pro: $2 input, $10 output
 
 * Software engineers spend something like $1k-$3k/month, i.e. $50-$150/day
 
 ## Cost-benefit continuously changing
 
 * I used to think that Anthropic models were worth the premium, but the relative cost has increased and output quality has decreased (esp. writing)
-* Kimi K3 is excellent. Somewhere between Opus and Fable in code quality, but a much better writer, and only costs 75% of Sonnet (thanks to its tokenizer).
+* Kimi K3 is excellent. Somewhere between Opus and Fable in code quality, but a much better writer, and only costs 75% of Sonnet (thanks to its tokenizer). (But it looks bad on benchmarks)
 * Since April 16, 2026 (Claude Opus 4.7) a new tokenizer uses ~20% more tokens.
 * And Anthropic models seem to be producing more loquacious output, which also costs more money 🤔.
+* Useful to know about the Pareto fronteir.
 
 ## So how can you tell what you're spending?
 
@@ -204,8 +191,11 @@ Can you trick PA into doing something bad? Some ideas you might try:
   * Conversations are additive
   * Cache is king
 
+## Conversations are additive
 
-# General advice
+* LLMs are predictive models
+* They need the *complete history* of the conversation
+* Both your inputs and its outputs
 
 ## `/clear` early, `/clear` often
 
@@ -221,53 +211,16 @@ Can you trick PA into doing something bad? Some ideas you might try:
 
 ![](/images/posit-assistant-conversation-history.png)
 
-## Session information in Posit Assistant
-
-![Posit Assistant session information dialog showing token usage and cost breakdown](../../images/pa-cost.png)
-
-## Conversations are additive
-
-* LLMs are predictive models
-* They need the *complete history* of the conversation
-* Both your inputs and its outputs
-
-* Recommendation: use `/clear` to start from a fresh slate
-* (Restarting your agent is as important as restarting your R session)
-* Saves money and avoids stale state
-
 ## Cost is dominated by cache hits
 
-* No caching = ~10x cost
+* No caching = 10-20x cost
 * Very hard to reason about, not least because the providers differ so much:
   * Claude: 5 minutes / 1 hour (2x cost)
   * OpenAI: 30 minutes
   * Kimi K3: no guarantees
-* But if you resume a session the next day, expect 10x the cost of the last request
+* But if you resume a session the next day, expect 10-20x the cost of the last request
 
 ## Your turn {.your-turn}
 
 * Look at what you've spent in previous PA conversations
-* Optional: download and install AgentsView. Where is your LLM spend going?
-
-# Posit Assistant alternatives
-
-## Posit Assistant currently most compelling inside the enterprise
-
-* Optimistically, it's 2x better than Claude Code/Codex
-* But you have to pay 20-80x as much to use it with an API key (or via posit.ai)
-* So ask for it if you use RStudio/Positron for work, but otherwise we accept it's probably not worth it for you to use it
-* We are closely tracking Anthropic/OpenAI opening up their plans to other harnesses
-
-## So why use it in this workshop?
-
-* We believe it's a really good product and want you to at least experience it
-* We also want to see what problems you discover with it
-* It's what I use day-to-day
-* It gives the best feedback on cost
-
-## What if you can't use it?
-
-* The Claude Code and Codex harnesses are also very good
-* I have used both VS Code/Positron extensions and just their CLIs in the terminal
-* Downside of both extensions is that they can't find `quarto` and `air`, which are bundled with Positron. You'll need to explicitly tell them that they're bundled with Positron.
-* We recommend pairing with <https://github.com/posit-dev/mcp-repl> or similar to get access to a persistent R/Python environment
+* OR download and install AgentsView. Where have you spent the most money?

@@ -52,7 +52,9 @@ An model, inside a harness, running in a loop, using tools, to achieve a goal
 <https://opensource.posit.co/blog/2026-11-04_positron-mcp/>
 
 * Use whatever you already use 
-* Now it can also do things in Positron for you
+* But it can also do things in Positron for you
+* If it can't find `quarto` or `air`, which are bundled with Positron, just tell it that they're bundled.
+
 * Outside of Positron? You'll need something like [mcp-console](https://posit-dev.github.io/mcp-console/) to create a persistent session.
 
 ## Your turn {.your-turn}
