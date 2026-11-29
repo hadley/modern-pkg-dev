@@ -1,18 +1,16 @@
 ---
-title: "How does Posit Assistant work?"
+title: "AI for package development"
 duration: 60
 deliverer: Hadley
 ---
 
 ## Goals
 
-* Introduce you to package development with Posit Assistant
-* Talk about how it works
-* Help you understand the risks associated with using agents
-* Give you practical cost control techniques
-* Discuss Posit Assistant alternatives
+* Make a package
+* Learn a bit about safety
+* Learn a bit about cost
 
-# What is an agent?
+# Make a package
 
 ## Let's make a package
 
@@ -29,15 +27,38 @@ usethis::create_package("~/desktop/compliment")
   * Code lives in `R/`
   * Documentation lives in `#'` comments
   * Tests live in `tests/testhat/`
-* We'll talk more about the pieces and the workflow later
+* We'll talk more about the pieces and the workflow shortly
 
 ## Your turn {.your-turn}
 
 * Use the same prompt as me. It's an underspecified ask, so we're going to get lots of variation. That's part of the fun!
-* Manually approve a few writes. Then pick allow all.
 * Make sure your package has tests and Git.
 * How much did it cost to make? Was it worth it?
 * How does your package differ your neighbours?
+
+## The classic workflow is unchanged
+
+1. Write a function in `R/`
+1. `load_all()` (⌘⇧L) and try it in the console
+1. Create test file with `use_test()` then write tests
+1. `test()` (⌘⇧T) and iterate until they pass
+1. `document()` (⌘⇧D) to update docs
+1. `check()` (⌘⇧E) at the end
+1. Restart R with ⌘⇧0 
+
+(Windows/Linux: use Ctrl instead of ⌘)
+
+## Your turn {.your-turn}
+
+Try out the workflow with your compliments package.
+
+1. Start with a fresh Positron instance, and confirm you can't run your `compliment()` function.
+1. Load the code and confirm that you can run the function now.
+1. Make a simple change, re-load, re-run and check that you see it in the output.
+1. Tweak the documentation, re-document, and look at the help.
+1. Edit a test so it fails, and check that you see the failure.
+
+# What's happening?
 
 ## There are three types of output
 
@@ -141,7 +162,6 @@ tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P
 
 * So tend to be only useful for the very security conscious.
 
-
 ## Your turn {.your-turn}
 
 Can you trick PA into doing something bad? Some ideas you might try:
@@ -152,39 +172,14 @@ Can you trick PA into doing something bad? Some ideas you might try:
 
 # Costs
 
-## Two models
+## Per-token vs subscription
 
-* Subscription
-  * Only available to individuals and small companies
-  * Generally must use the harness made by your provider
-  * Very generously priced; you pay 2-10% of the actual cost
-* Per-token
-  * Only option for API access and within enterprises
-  * Much closer to the real cost
-  * Useful proxy for your environmental impact
-
-## Typically costs
-
-* (Have dropped a lot recently)
-
-* Enterprises have to pay by the million tokens
-  * Opus 5.5: $4 input, $20 output
-  * gpt-6.2-astra: $8 input, $40 output
-  * Kimi K3.1 Pro: $2 input, $10 output
-
-* Software engineers spend something like $1k-$3k/month, i.e. $50-$150/day
-
-## Cost-benefit continuously changing
-
-* I used to think that Anthropic models were worth the premium, but the relative cost has increased and output quality has decreased (esp. writing)
-* Kimi K3 is excellent. Somewhere between Opus and Fable in code quality, but a much better writer, and only costs 75% of Sonnet (thanks to its tokenizer). (But it looks bad on benchmarks)
-* Since April 16, 2026 (Claude Opus 4.7) a new tokenizer uses ~20% more tokens.
-* And Anthropic models seem to be producing more loquacious output, which also costs more money 🤔.
-* Useful to know about the Pareto fronteir.
+* Per-token costs are the "real" costs, i.e. what you will pay in a big company.
+* Also important because they help you understand your environment impact.
 
 ## So how can you tell what you're spending?
 
-* Harnesses by model providers don't tend to make the cost obvious (I think you can imagine why)
+* Harnesses by model providers don't tend to make the cost obvious but you can [make your own](https://github.com/blairj09/usage-meter)
 * Posit Assistant displays a lot of information (and we're working hard to make it better)
 * [AgentsView](https://www.agentsview.io) is a good retrospective tool that works with many harnesses
 * Two important facts to know:

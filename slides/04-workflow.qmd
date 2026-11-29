@@ -1,7 +1,5 @@
 ---
 title: "Workflow"
-duration: 90
-deliverer: Hadley
 ---
 
 ## Goals
@@ -9,28 +7,6 @@ deliverer: Hadley
 * Introduce/review the classic package development workflow
 * Introduce key AI-powered workflows
 * Show my workflow by fixing testthat issues 😂
-
-## The classic workflow is unchanged
-
-1. Write a function in `R/`
-1. `load_all()` (⌘⇧L) and try it in the console
-1. Create test file with `use_test()` then write tests
-1. `test()` (⌘⇧T) and iterate until they pass
-1. `document()` (⌘⇧D) to update docs
-1. `check()` (⌘⇧E) at the end
-1. Restart R with ⌘⇧0 
-
-(Windows/Linux: use Ctrl instead of ⌘)
-
-## Your turn {.your-turn}
-
-Try out the workflow with your compliments package.
-
-1. Start with a fresh Positron instance, and confirm you can't run your `compliment()` function.
-1. Load the code and confirm that you can run the function now.
-1. Make a simple change, re-load, re-run and check that you see it in the output.
-1. Tweak the documentation, re-document, and look at the help.
-1. Edit a test so it fails, and check that you see the failure.
 
 ## What changes with AI?
 

@@ -6,6 +6,7 @@ deliverer: Hadley
 
 ## Two ways to provide additional context
 
+* `AGENTS.md` + skills
 * Suggestion/advice not rules!
 * Written in markdown
 * Primary motivation:
@@ -35,15 +36,12 @@ usethis::use_tidy_agents()
 * `AGENTS.md` in the project root
 * Checked into git; shared with your whole team
 * Applies to everything below it in the directory tree
-* If you're using Claude you also need `CLAUDE.md` that contains `@AGENTS.md`
-* This repos `AGENTS.md`
 
 ## User level `AGENTS.md`
 
-*  `~/.posit/assistant/AGENTS.md`
+*  `~/.posit/assistant/AGENTS.md` (or elsewhere for your harness)
 * Personal preferences that apply across all your projects
 * Good place for pet peeves
-* (You need to symlink if you're using multiple harnesses)
 * Project (generally) beats user when they conflict
 * My `AGENTS.md`
 
@@ -62,7 +60,7 @@ usethis::use_tidy_agents()
 Then: 
 
 * Update the project `AGENTS.md` to record some specific conventions for this package
-* e.g.: Use British English; give over-the-top compliments; pretend to be your favourite R developer
+* e.g.: Use a strong Australian accent; give over-the-top compliments; pretend to be your favourite R developer
 * Then ask it to update your code, or add a new function
 
 # Skills
@@ -103,7 +101,6 @@ Then:
 * Hold on to them loosely
 * Keep them personal, local, timely
 * Write them when you need them; don't write them prospectively
-* Generally better 
 
 ## Creating a skill
 
@@ -113,3 +110,7 @@ Then:
   * Unless you're using a smarter than usual model
   * Or extracting important bits from a conversation
   * Relatively little benefit to using same model to both write and read
+
+## Your turn {.your-turn}
+
+What's a process that you perform regularly that you'd benefit from writing down?

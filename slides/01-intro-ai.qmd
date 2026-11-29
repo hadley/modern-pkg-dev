@@ -12,11 +12,35 @@ title: "Introduction to AI (with Positron)"
   Very strong at code review.
 - **Gemini** (Google): Recently regained frontier status with Gemini 4 series. Well priced.
 
+## Each provider sells a family of models
+
+| Provider | Frontier | Flagship | Balanced | Fast & cheap |
+|---|---|---|---|---|
+| Anthropic | Claude Fable 5.2 | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
+| OpenAI | GPT-6.2 Astra | GPT-6.2 Sol | GPT-6.1 Terra | GPT-6 Luna |
+| Google | — | Gemini 4 Carbon | Gemini 4 Neon | Gemini 4 Hydrogen |
+
+::: footer
+Columns aligned by price
+:::
+
+## Prices are sort of aligned
+
+| Provider | Frontier | Flagship | Balanced | Fast & cheap |
+|---|---|---|---|---|
+| Anthropic | $8 / $40 | $4 / $20 | $2 / $10 | $0.10 / $0.50 |
+| OpenAI | $8 / $40 | $2 / $10 | $1 / $5 | $0.10 / $0.50 |
+| Google | — | $4 / $20 | $3 / $15 | $1.50 / $7.50 |
+
+::: footer
+Per million tokens (input / output), November 2026
+:::
+
 ## Open models show promise
 
 - Generally seem to be 6-9 months behind frontier; now good enough for programming.
 - I use **Kimi K3**; I find Opus 5.5 a little smarter but noticeably more expensive.
-- Running these locally requires an expensive computer (\$500k for Kimi K3), but competition means costs for hosted tokens are cheaper
+- Running these locally requires an expensive computer (\$500k for Kimi K3), but competition means costs for hosted tokens are cheaper.
 
 ## The **Pareto frontier**: no model is better for cheaper
 
@@ -30,32 +54,44 @@ title: "Introduction to AI (with Positron)"
 Source: [MaxxBench: why MaxxBench?](https://maxxbench.unlap.ai/research/why-maxxbench/)
 :::
 
-## A little vocab
+## Model vs provider vs harness
 
-* Model: the specific LLM model you're using
-* Provider: who runs the server that runs the model
+* **Model**: the specific LLM model you're using
+* **Provider**: who runs the server that runs the model
   * Open models can be hosted anywhere
   * AWS + Azure host lots of foundation models
+* **Harness**: the UI that you interact with
 
-* Harness: provides chat UI, wraps the model, provides tools the model can use
+## Pricing models
+
+* **Subscription**
+  * Only available to individuals and small companies
+  * Generally must use the harness made by your provider
+  * Very generously priced; you pay 2-10% of the actual cost
+* **Per-token**
+  * Only option for API access and within enterprises
+  * Much closer to the real cost
+  * Useful proxy for your environmental impact
 
 ## Some examples
 
-* Kimi K3 (model) on Posit AI pass (provider) with Posit Assistant (harness)
-* Opus 5 (model) on Posit AI pass (provider) with Posit Assistant (harness)
-* Opus 5 (model) from Anthropic (provider) in Claude Code (harness)
-* GPT-5.3 (model) from AWS Bedrock (provider) in Posit Assistant (harness)
-* GPT-5.3 (model) from OpenAI (provider) in Codex (harness)
+| Model | Provider | Harness | Pricing |
+|---|---|---|---|
+| Kimi K3 | Posit AI pass | Posit Assistant | Subscription |
+| Opus 5.5 | Posit AI pass | Posit Assistant | Subscription |
+| Opus 5.5 | Anthropic | Claude Code | Subscription |
+| Opus 5.5 | Anthropic | Posit Assistant | Per-token |
+| Opus 5.5 | AWS Bedrock | Posit Assistant | Per-token |
 
-## So what is an agent?
+## Your turn {.your-turn}
 
-An model, inside a harness, running in a loop, using tools, to achieve a goal
+Discuss with your neighbours:
 
-* The LLM decides what tool (local function) to run next
-* The harness runs the tool and feeds the result back
-* Loop until the LLM declares the task done
+* What provider do you currently use? Why?
+* What model do you mostly use? Why?
+* What harness do you use? Why?
 
-## Picking a harness
+## Picking a model/provider/harness
 
 * Per-token pricing:
   * [Posit AI pass](https://posit.ai) + Positron Assistant
@@ -72,6 +108,7 @@ An model, inside a harness, running in a loop, using tools, to achieve a goal
 * Works in Positron and RStudio
 * Connects to your live R and Python sessions
 * Best cost display
+* Works with any per-token plan or our [Posit AI pass](https://posit.ai)
 
 ## Positron + another harnesses
 
@@ -79,13 +116,16 @@ An model, inside a harness, running in a loop, using tools, to achieve a goal
 
 * Use whatever you already use 
 * But it can also do things in Positron for you
-* If it can't find `quarto` or `air`, which are bundled with Positron, just tell it that they're bundled.
+* (If it can't find `quarto` or `air`, which are bundled with Positron, just tell it that they're bundled.)
 
-* Outside of Positron? You'll need something like [mcp-console](https://posit-dev.github.io/mcp-console/) to create a persistent session.
+## Not-Positron + another harness
+
+If you're doing data science, you'll probably want something like [mcp-console](https://posit-dev.github.io/mcp-console/) to create a persistent session.
 
 ## Your turn {.your-turn}
 
-* Experiment to probe how much the agent knows about, e.g., the file you are looking at or your current selection
-* Define a couple R objects then ask your agent about them
-* Ask your agent to create an R object and to mutate it
+Make sure that you're set up either with Posit Assistant or [another harness](https://opensource.posit.co/blog/2026-11-04_positron-mcp) within Positron. Then:
+
+* Experiment to figure what the agent knows about your current environment, e.g., the file you are looking at or your current selection.
+* Define a couple R objects then ask your agent about them.
 * Create a simple shiny app that counts button presses, and ask your agent to click the button.
