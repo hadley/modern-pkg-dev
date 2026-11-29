@@ -17,8 +17,8 @@ Please check the [Setup Instructions](setup.qmd) for recommended steps to take b
 | Time          | Activity                                                                                            |
 | :------------ | :--------------------------------------------------------------------------------------------------- |
 | 13:30 | [Welcome](modules/slides/00-welcome.qmd)                                                                    |
-| 13:30 - 15:00 | [Intro to Posit Assistant](modules/slides/02-posit-assistant-intro.qmd)<br>[How do agents work?](modules/slides/03-agent-explainer.qmd) |
+| 13:30 - 15:00 | [Positron and Agents](modules/slides/01-positron-and-agents.qmd)<br>[How do agents work?](modules/slides/02-agent-explainer.qmd) |
 | 15:00 - 15:30 | *Catered break*                                                                                       |
-| 15:30 - 17:00 | [Skills and AGENTS.md](modules/slides/04-agent-instructions.qmd)<br>[Workflow](modules/slides/05-workflow.qmd)<br>[Best practices feedback loop](modules/slides/06-best-practices-feedback-loop.qmd) |
+| 15:30 - 17:00 | [Skills and AGENTS.md](modules/slides/03-agent-instructions.qmd)<br>[Workflow](modules/slides/04-workflow.qmd)<br>[Best practices feedback loop](modules/slides/05-best-practices-feedback-loop.qmd) |
 
 {{< include _license.md >}}

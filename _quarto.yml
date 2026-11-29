@@ -34,11 +34,11 @@ website:
       - text: "---"
       - href: modules/slides/00-welcome.qmd
       - href: modules/01-positron-tour.qmd
-      - href: modules/slides/02-posit-assistant-intro.qmd
-      - href: modules/slides/03-agent-explainer.qmd
-      - href: modules/slides/04-agent-instructions.qmd
-      - href: modules/slides/05-workflow.qmd
-      - href: modules/slides/06-best-practices-feedback-loop.qmd
+      - href: modules/slides/01-positron-and-agents.qmd
+      - href: modules/slides/02-agent-explainer.qmd
+      - href: modules/slides/03-agent-instructions.qmd
+      - href: modules/slides/04-workflow.qmd
+      - href: modules/slides/05-best-practices-feedback-loop.qmd
 
 format:
   html:
