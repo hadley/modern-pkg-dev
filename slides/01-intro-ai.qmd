@@ -20,14 +20,15 @@ title: "Introduction to AI (with Positron)"
 
 ## The **Pareto frontier**: no model is better for cheaper
 
-![](images/data-science-task-frontier.DmcJx3kG_Z21jjl8.svg)
+![](images/pareto-frontier.svg){.r-stretch}
 
 ## But **benchmaxxing** erodes trust
 
-![](images/Screenshot-2026-11-10-at-08.28.52.png)
+![](images/benchmaxxing.png){.r-stretch}
 
-https://maxxbench.unlap.ai/research/why-maxxbench/
-
+::: footer
+Source: [MaxxBench: why MaxxBench?](https://maxxbench.unlap.ai/research/why-maxxbench/)
+:::
 
 ## A little vocab
 
