@@ -209,7 +209,7 @@ Can you trick PA into doing something bad? Some ideas you might try:
   - To read
   - To resume
 
-![](/images/posit-assistant-conversation-history.png)
+![](images/posit-assistant-conversation-history.png)
 
 ## Cost is dominated by cache hits
 

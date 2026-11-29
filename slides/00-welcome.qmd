@@ -1,8 +1,5 @@
 ---
 title: "Welcome"
-format:
-  revealjs:
-    footer: "[hadley.github.io/modern-pkg-dev](../index.html)"
 ---
 
 ## Welcome to Modern Package Development
@@ -22,7 +19,7 @@ format:
 
 ## Positron
 
-![](/images/positron-welcome.png)
+![](images/positron-welcome.png)
 
 If you haven't already, now's a good time to install Positron.
 
@@ -34,15 +31,15 @@ Is Positron telling you it's time to update? Do it!
 
 ::: columns
 ::: {.column width="33%"}
-![](/images/signs-you-need-to-update-positron-lower-left.png)
+![](images/signs-you-need-to-update-positron-lower-left.png)
 :::
 
 ::: {.column width="33%"}
-![](/images/signs-you-need-to-update-positron-upper-right.png)
+![](images/signs-you-need-to-update-positron-upper-right.png)
 :::
 
 ::: {.column width="33%"}
-![](/images/signs-you-need-to-update-positron-menu.png)
+![](images/signs-you-need-to-update-positron-menu.png)
 :::
 :::
 

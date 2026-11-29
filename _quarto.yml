@@ -30,10 +30,9 @@ website:
     contents:
       - href: index.qmd
         text: Home
-      - href: setup.qmd
       - text: "---"
       - href: slides/00-welcome.qmd
-      - href: slides/01-positron-and-agents.qmd
+      - href: slides/01-intro-ai.qmd
       - href: slides/02-agent-explainer.qmd
       - href: slides/03-agent-instructions.qmd
       - href: slides/04-workflow.qmd

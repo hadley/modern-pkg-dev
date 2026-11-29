@@ -8,16 +8,12 @@ title: "Modern package development with Positron + AI"
 
 In this workshop, I'll give an update on the package development tooling that I use today. I'll show you how I use Positron with Posit Assistant (and Claude code and codex) to maintain and develop new packages. AI is both an amplifier and enabler of software engineering best practices, so I'll focus on how I use unit testing, test coverage, and refactoring to produce reliable, high-quality software than ever before.
 
-## Setup
-
-Please check the [Setup Instructions](setup.qmd) for recommended steps to take before the workshop.
-
 ## Schedule
 
 | Time          | Activity                                                                                            |
 | :------------ | :--------------------------------------------------------------------------------------------------- |
-| 13:30 | [Welcome](slides/00-welcome.qmd)                                                                    |
-| 13:30 - 15:00 | [Positron and Agents](slides/01-positron-and-agents.qmd)<br>[How do agents work?](slides/02-agent-explainer.qmd) |
+| 13:30 - 13:45 | [Welcome and setup](slides/00-welcome.qmd)                                                                    |
+| 13:45 - 15:00 | [Introduction to AI (with Positron)](slides/01-intro-ai.qmd)<br>[How do agents work?](slides/02-agent-explainer.qmd) |
 | 15:00 - 15:30 | *Catered break*                                                                                       |
 | 15:30 - 17:00 | [Skills and AGENTS.md](slides/03-agent-instructions.qmd)<br>[Workflow](slides/04-workflow.qmd)<br>[Best practices feedback loop](slides/05-best-practices-feedback-loop.qmd) |
 
