@@ -1,7 +1,5 @@
 ---
 title: "AGENTS.md and skills"
-duration: 30
-deliverer: Hadley
 ---
 
 ## Two ways to provide additional context

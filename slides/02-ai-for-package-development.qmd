@@ -1,7 +1,5 @@
 ---
 title: "AI for package development"
-duration: 60
-deliverer: Hadley
 ---
 
 ## Goals
