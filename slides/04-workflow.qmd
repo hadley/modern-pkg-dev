@@ -4,16 +4,8 @@ title: "Workflow"
 
 ## Goals
 
-* Introduce/review the classic package development workflow
 * Introduce key AI-powered workflows
 * Show my workflow by fixing testthat issues 😂
-
-## What changes with AI?
-
-* **Code**: you describe it & the agent writes it. Still really important to try it out interactively to see how it feels.
-* **Tests**: agents love to write tests. Your job is to steer towards minimalism.
-* **Documentation**: agents are fine for a first pass but human-to-human communication is possibly the most important activity you can engage in.
-* **Check**: `R CMD check` just as important but agents do a really good job at fixing any problems you find.
 
 ## General principles
 
