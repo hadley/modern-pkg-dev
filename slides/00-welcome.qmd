@@ -1,88 +1,52 @@
----
-title: "Welcome"
----
+## Welcome to Modern Package Development!
 
-## Welcome to Modern Package Development
+::: columns
+::: {.column width="70%"}
+1. Connect to the wifi
+2. Make sure you can see the [slides](https://hadley.github.io/modern-pkg-dev)
+3. Make sure you have the R package development packages: `pak::pak("devtools")`
+4. Make sure you have [Positron](https://positron.posit.co/download.html)
+5. You'll also need access to some AI coding agent like Claude Code, Codex, or [Posit AI Pass](https://posit.ai)
 
-* <https://hadley.github.io/modern-pkg-dev>
-* Please make sure you can see the slides
-* And you have Positron and 
+:::
 
-##  {.center}
+::: {.column width="30%"}
+![](images/slides-qr.png)
+:::
+:::
 
-### Introduce yourself to your neighbors 👋
+## Introduce yourself to your neighbors 👋
 
 -   Do you have a hidden talent?
 -   Do you have a pet or hobby?
 -   What's your biggest pet peeve with R?
 -   What's your favorite thing to do in R?
 
-## Positron
-
-![](images/positron-welcome.png)
-
-If you haven't already, now's a good time to install Positron.
-
--   Download here: <https://positron.posit.co/download.html>
-
-## Already have Positron?
-
-Is Positron telling you it's time to update? Do it!
-
-::: columns
-::: {.column width="33%"}
-![](images/signs-you-need-to-update-positron-lower-left.png)
-:::
-
-::: {.column width="33%"}
-![](images/signs-you-need-to-update-positron-upper-right.png)
-:::
-
-::: {.column width="33%"}
-![](images/signs-you-need-to-update-positron-menu.png)
-:::
-:::
-
-## Check your R setup {.smaller}
-
-Let's make sure everyone's R installation is ready to go.
-
-1.  Confirm you're on a recent version of R.
-
-2.  Install pak, if you haven't already:
-
-    ```r
-    install.packages("pak")
-    ```
-
-3.  Install/update devtools and friends:
-
-    ```r
-    pak::pak("devtools")
-    ```
-
 ## What's changed?
 
-Where are the significant changes since [R Packages](https://r-pkgs.org)?
+Where are the significant changes since [R Packages](https://r-pkgs.org) was published in 2023?
 
 * 80% AI
 * 15% Positron
-* 5% standalone CLIs written in rust (e.g. air, rig, quarto)
+* 5% standalone CLIs:
+    * [`air`](https://posit-dev.github.io/air/) for formatting R code
+    * [`rig`](https://rig.r-lib.org/) for installing R (and now packages)
+    * `quarto2` (incoming)
 
 ## Overall
 
 * More changes in the last year than last 10 years combined, and doesn't look like the pace is going to slow down
 * Non-obvious consequences because the cost-benefit ratio for many tasks has radically changed
-* We are still figuring out what it all means
-* Keep exploring and experimenting; hold loosely to your hypthoeses
-* We hope you'll learn something useful; and we also expect to learn from you!
+* We are still figuring out what it all means!
+* Keep exploring and experimenting; hold loosely to your hypotheses
+* We hope you'll learn something useful, and we also expect to learn from you
 
 ## The good news
 
 On the whole you're well positioned to benefit from AI:
 
-* Plain text workflows are equally accessible to humans and agents
-* Baseline scepticism will serve you well (but don't let it imprison you)
+* Plain text workflows are even more valuable now because both humans and agents can use
+* Baseline skepticism will serve you well (but don't let it imprison you)
 * Human knowledge still super important!
-* Subject matter expertise now more important that programming skill
+* Subject matter expertise now more important than programming skill
 * Development best practices now much more accessible
