@@ -22,10 +22,6 @@ deliverer: Hadley
 
 (Windows/Linux: use Ctrl instead of ⌘)
 
-## We're not going to teach the details
-
-In the past we've talked about the individual components in detail. I no longer think that's worth teaching live. For example, you and your agent can figure out what expectations are available and how roxygen2 works in your own time 🙂
-
 ## Your turn {.your-turn}
 
 Try out the workflow with your compliments package.
