@@ -50,7 +50,7 @@ Is Positron telling you it's time to update? Do it!
 
 Let's make sure everyone's R installation is ready to go.
 
-1.  Confirm you're on a recent version of R. Ideally R 4.6.
+1.  Confirm you're on a recent version of R.
 
 2.  Install pak, if you haven't already:
 
@@ -66,29 +66,16 @@ Let's make sure everyone's R installation is ready to go.
     pak::pak("devtools", upgrade = TRUE)
     ```
 
-4.  Run a situation report and check that everything looks good:
+## AI assistant {.smaller}
 
-    ```r
-    devtools::dev_sitrep()
-    ```
+You'll need an AI assistant. Some options:
 
-<!-- HW: do we want to mention air, rig, and quarto here? -->
-<!-- JB: air and quarto ship with Positron, so I think no. And no one should be installing R at this point in the workshop, so I think no for rig. They'll come up later, but don't need installation at this point. -->
+* [Posit AI pass](https://posit.ai) + Positron Assistant
+* [OpenRouter](https://openrouter.ai) + Positron Assistant
+* Claude + Positron console
+* Codex + Positron console
 
-## Posit AI Pass {.smaller}
-
-Sign up for Posit AI Pass, so you're ready to use Posit Assistant during the workshop.
-
--   Sign up: <https://posit.ai>
--   **Make sure to use the same email address as you used to register for conf!** This is what lets us give you free credits to use today.
--   If you need to use Posit AI Pass with a different email than your conf registration, ask a TA to help you sort this out.
--   The "Using Posit AI Pass token credits" section of the [Workshop Tech Setup](https://posit-workshop-setup.share.connect.posit.cloud/) is relevant to our workshop.
-
-## Check that Posit Assistant is alive
-
-In Posit Assistant, sign in with your Posit AI Pass.
-
-![](/images/posit-assistant-hi.png)
+(Why Positron? <https://opensource.posit.co/blog/2026-11-04_positron-mcp/>)
 
 ## What's changed?
 
