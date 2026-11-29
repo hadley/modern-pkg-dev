@@ -53,11 +53,11 @@ An model, inside a harness, running in a loop, using tools, to achieve a goal
 
 * Use whatever you already use 
 * Now it can also do things in Positron for you
+* Outside of Positron? You'll need something like [mcp-console](https://posit-dev.github.io/mcp-console/) to create a persistent session.
 
 ## Your turn {.your-turn}
 
-* Experiment to probe how much PA knows about, e.g., the file you are looking at or your current selection
-* Define a couple R objects then ask PA about them
-* Prompt PA to create an R object and to mutate it
-* Ask PA about itself or Positron to probe its self-knowledge
+* Experiment to probe how much the agent knows about, e.g., the file you are looking at or your current selection
+* Define a couple R objects then ask your agent about them
+* Ask your agent to create an R object and to mutate it
 * Create a simple shiny app that counts button presses, and ask your agent to click the button.
