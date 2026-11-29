@@ -48,6 +48,13 @@ usethis::create_package("~/desktop/compliment")
 
 (Windows/Linux: use Ctrl instead of ⌘)
 
+## What changes with AI?
+
+* **Code**: you describe it & the agent writes it. Still really important to try it out interactively to see how it feels.
+* **Tests**: agents love to write tests. Your job is to steer towards minimalism.
+* **Documentation**: agents are fine for a first pass but human-to-human communication is possibly the most important activity you can engage in.
+* **Check**: `R CMD check` just as important but agents do a really good job at fixing any problems you find.
+
 ## Your turn {.your-turn}
 
 Try out the workflow with your compliments package.
