@@ -55,10 +55,6 @@ usethis::create_package("~/desktop/compliment")
 * These are called "parallel" calls, but don't actually run in parallel
 * Can recognise with the thick line
 
-## Parallel tool calls
-
-![Two read calls and three edit calls](../../images/pa-parallel-calls.png)
-
 ## What are some common calls?
 
 * `search` searches directory for matching text
@@ -74,30 +70,6 @@ usethis::create_package("~/desktop/compliment")
 
 * Try and prompt your agent to make it use each of the tool calls above
 * What other tools are available?
-
-## A little vocab
-
-* Harness: provides tools; runs the loop
-* Model: the specific LLM model you're using
-* Provider: who runs the server that runs the model
-  * Open models can be hosted anywhere
-  * AWS + Azure host lots of foundation models
-
-## Some examples
-
-* Kimi K3 (model) on posit.ai (provider) with Posit Assistant (harness)
-* Opus 5 (model) on posit.ai (provider) with Posit Assistant (harness)
-* Opus 5 (model) from Anthropic (provider) in Claude Code (harness)
-* GPT-5.3 (model) from AWS Bedrock (provider) in Posit Assistant (harness)
-* GPT-5.3 (model) from OpenAI (provider) in Codex (harness)
-
-## So what is an agent?
-
-An model, inside a harness, running in a loop, using tools, to achieve a goal
-
-* The LLM decides what tool to run next
-* The harness runs the tool and feeds the result back
-* Repeat until the LLM declares the task done
 
 # Safety and security
 
@@ -231,6 +203,23 @@ Can you trick PA into doing something bad? Some ideas you might try:
 * Two important facts to know:
   * Conversations are additive
   * Cache is king
+
+
+# General advice
+
+## `/clear` early, `/clear` often
+
+* `/clear` begins a new conversation
+* All the usual benefits of turning the thing off and back on again 
+* AND it saves you money
+
+## Conversations are not lost
+
+* Don't worry: you can get back to earlier conversations!
+  - To read
+  - To resume
+
+![](/images/posit-assistant-conversation-history.png)
 
 ## Session information in Posit Assistant
 

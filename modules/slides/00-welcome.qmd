@@ -62,20 +62,7 @@ Let's make sure everyone's R installation is ready to go.
 
     ```r
     pak::pak("devtools")
-    # or maybe the more update-happy version:
-    pak::pak("devtools", upgrade = TRUE)
     ```
-
-## AI assistant {.smaller}
-
-You'll need an AI assistant. Some options:
-
-* [Posit AI pass](https://posit.ai) + Positron Assistant
-* [OpenRouter](https://openrouter.ai) + Positron Assistant
-* Claude + Positron console
-* Codex + Positron console
-
-(Why Positron? <https://opensource.posit.co/blog/2026-11-04_positron-mcp/>)
 
 ## What's changed?
 
