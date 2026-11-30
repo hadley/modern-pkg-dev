@@ -32,7 +32,7 @@ usethis::create_package("~/desktop/compliment")
 * Use the same prompt as me. It's an underspecified ask, so we're going to get lots of variation. That's part of the fun!
 * Make sure your package has tests and Git.
 * How much did it cost to make? Was it worth it?
-* How does your package differ your neighbours?
+* How does your package differ from your neighbours'?
 
 ## The classic workflow is unchanged
 
