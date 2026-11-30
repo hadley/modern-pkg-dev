@@ -35,7 +35,7 @@ Where are the significant changes since [R Packages](https://r-pkgs.org) was pub
 
 ## Overall
 
-* More changes in the last year than last 10 years combined, and doesn't look like the pace is going to slow down
+* More changes in the last year than in the last 10 years combined, and it doesn't look like the pace is going to slow down
 * Non-obvious consequences because the cost-benefit ratio for many tasks has radically changed
 * We are still figuring out what it all means!
 * Keep exploring and experimenting; hold loosely to your hypotheses
@@ -43,9 +43,9 @@ Where are the significant changes since [R Packages](https://r-pkgs.org) was pub
 
 ## The good news
 
-On the whole you're well positioned to benefit from AI:
+On the whole, you're well positioned to benefit from AI:
 
-* Plain text workflows are even more valuable now because both humans and agents can use
+* Plain text workflows are even more valuable now because both humans and agents can use them
 * Baseline skepticism will serve you well (but don't let it imprison you)
 * Human knowledge still super important!
 * Subject matter expertise now more important than programming skill

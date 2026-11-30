@@ -1,5 +1,5 @@
 ---
-title: "Modern package development "
+title: "Modern package development"
 subtitle: with Positron + AI
 ---
 
@@ -7,7 +7,7 @@ subtitle: with Positron + AI
 > Room 8.44
 > [WOMBAT 2026](https://wombat2026.numbat.space/)
 
-In this workshop, I'll give an update on the package development tooling that I use today. I'll show you how I use Positron with Posit Assistant (and Claude code and codex) to maintain and develop new packages. AI is both an amplifier and enabler of software engineering best practices, so I'll focus on how I use unit testing, test coverage, and refactoring to produce reliable, high-quality software than ever before.
+In this workshop, I'll give an update on the package development tooling that I use today. I'll show you how I use Positron with Posit Assistant (and Claude Code and Codex) to maintain and develop new packages. AI is both an amplifier and enabler of software engineering best practices, so I'll focus on how I use unit testing, test coverage, and refactoring to produce more reliable, higher-quality software than ever before.
 
 ## Schedule
 

@@ -7,10 +7,10 @@ title: "Introduction to AI (with Positron)"
 ## Three companies making **frontier** models
 
 - **Claude** (Anthropic): more expensive/smarter.\
-  Bad at writing (but getting better)
+  Bad at writing (but getting better).
 - **ChatGPT** (OpenAI): a bit cheaper/dumber.\
   Very strong at code review.
-- **Gemini** (Google): Recently regained frontier status with Gemini 4 series. Well priced.
+- **Gemini** (Google): Recently regained frontier status with the Gemini 4 series. Well priced.
 
 ## Each provider sells a family of models
 
@@ -40,7 +40,7 @@ Per million tokens (input / output), November 2026
 
 - Generally seem to be 6-9 months behind frontier; now good enough for programming.
 - I use **Kimi K3**; I find Opus 5.5 a little smarter but noticeably more expensive.
-- Running these locally requires an expensive computer (\$500k for Kimi K3), but competition means costs for hosted tokens are cheaper.
+- Running these locally requires an expensive computer (\$500k for Kimi K3), but competition means hosted tokens are cheaper.
 
 ## The **Pareto frontier**: no model is better for cheaper
 
@@ -56,7 +56,7 @@ Source: [MaxxBench: why MaxxBench?](https://maxxbench.unlap.ai/research/why-maxx
 
 ## Model vs provider vs harness
 
-* **Model**: the specific LLM model you're using
+* **Model**: the specific LLM you're using
 * **Provider**: who runs the server that runs the model
   * Open models can be hosted anywhere
   * AWS + Azure host lots of foundation models
@@ -110,11 +110,11 @@ Discuss with your neighbours:
 * Best cost display
 * Works with any per-token plan or our [Posit AI pass](https://posit.ai)
 
-## Positron + another harnesses
+## Positron + another harness
 
 <https://opensource.posit.co/blog/2026-11-04_positron-mcp/>
 
-* Use whatever you already use 
+* Use whatever you already use
 * But it can also do things in Positron for you
 * (If it can't find `quarto` or `air`, which are bundled with Positron, just tell it that they're bundled.)
 
@@ -126,6 +126,6 @@ If you're doing data science, you'll probably want something like [mcp-console](
 
 Make sure that you're set up either with Posit Assistant or [another harness](https://opensource.posit.co/blog/2026-11-04_positron-mcp) within Positron. Then:
 
-* Experiment to figure what the agent knows about your current environment, e.g., the file you are looking at or your current selection.
-* Define a couple R objects then ask your agent about them.
-* Create a simple shiny app that counts button presses, and ask your agent to click the button.
+* Experiment to figure out what the agent knows about your current environment, e.g., the file you are looking at or your current selection.
+* Define a couple of R objects, then ask your agent about them.
+* Create a simple Shiny app that counts button presses, and ask your agent to click the button.

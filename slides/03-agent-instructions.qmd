@@ -5,7 +5,7 @@ title: "AGENTS.md and skills"
 ## Two ways to provide additional context
 
 * `AGENTS.md` + skills
-* Suggestion/advice not rules!
+* Suggestions/advice, not rules!
 * Written in markdown
 * Primary motivation:
   * Avoid repeating yourself across multiple conversations
@@ -29,15 +29,15 @@ usethis::use_tidy_agents()
 * Try it yourself. What differences do you notice in the workflow?
 * Read `AGENTS.md`. What advice does it contain?
 
-## Project level `AGENTS.md`
+## Project-level `AGENTS.md`
 
 * `AGENTS.md` in the project root
 * Checked into git; shared with your whole team
 * Applies to everything below it in the directory tree
 
-## User level `AGENTS.md`
+## User-level `AGENTS.md`
 
-*  `~/.posit/assistant/AGENTS.md` (or elsewhere for your harness)
+* `~/.posit/assistant/AGENTS.md` (or elsewhere for your harness)
 * Personal preferences that apply across all your projects
 * Good place for pet peeves
 * Project (generally) beats user when they conflict
@@ -55,7 +55,7 @@ usethis::use_tidy_agents()
 
 * Share your personal customisations with your neighbour
 
-Then: 
+Then:
 
 * Update the project `AGENTS.md` to record some specific conventions for this package
 * e.g.: Use a strong Australian accent; give over-the-top compliments; pretend to be your favourite R developer
@@ -84,14 +84,14 @@ Then:
 
 * Directory of markdown files with index/README
 * [Quarto website](https://quarto.org/docs/websites/website-llms.html)
-  * Use `llms-text: true`
+  * Use `llms-txt: true`
   * Basic idea: <https://design.tidyverse.org>
 * R documentation
 * R functions
 
 ## What is a skill _really_?
 
-* IMO 90% of the benefit of a skill is that writing down your process.
+* IMO 90% of the benefit of a skill is writing down your process.
 * I don't use them much for R code because I have already written my processes down in books and the agents have read those books :)
 
 ## General advice
@@ -105,9 +105,9 @@ Then:
 * Where do they live? I don't know!
 * Just ask an agent to create the file for you :)
 * But don't ask the agent to write the skill for you
-  * Unless you're using a smarter than usual model
+  * Unless you're using a smarter-than-usual model
   * Or extracting important bits from a conversation
-  * Relatively little benefit to using same model to both write and read
+  * Relatively little benefit to using the same model to both write and read
 
 ## Your turn {.your-turn}
 

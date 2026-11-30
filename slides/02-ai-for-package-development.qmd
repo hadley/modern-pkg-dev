@@ -24,7 +24,7 @@ usethis::create_package("~/desktop/compliment")
 * How to find the bathroom:
   * Code lives in `R/`
   * Documentation lives in `#'` comments
-  * Tests live in `tests/testhat/`
+  * Tests live in `tests/testthat/`
 * We'll talk more about the pieces and the workflow shortly
 
 ## Your turn {.your-turn}
@@ -38,11 +38,11 @@ usethis::create_package("~/desktop/compliment")
 
 1. Write a function in `R/`
 1. `load_all()` (⌘⇧L) and try it in the console
-1. Create test file with `use_test()` then write tests
+1. Create a test file with `use_test()`, then write tests
 1. `test()` (⌘⇧T) and iterate until they pass
 1. `document()` (⌘⇧D) to update docs
 1. `check()` (⌘⇧E) at the end
-1. Restart R with ⌘⇧0 
+1. Restart R with ⌘⇧0
 
 (Windows/Linux: use Ctrl instead of ⌘)
 
@@ -77,11 +77,11 @@ Try out the workflow with your compliments package.
 * LLM asks harness to run code; harness returns result to the LLM
 * Often requests many tool calls at once
 * These are called "parallel" calls, but don't actually run in parallel
-* Can recognise with the thick line
+* Can recognise them by the thick line
 
 ## What are some common calls?
 
-* `search` searches directory for matching text
+* `search` searches a directory for matching text
 * `read` reads a file on disk
 * `write` creates a new file
 * `edit` modifies an existing file
@@ -99,7 +99,7 @@ Try out the workflow with your compliments package.
 
 ## What are the risks?
 
-I think the cleanest definition is that the dangers are irreversible action, i.e.:
+I think the cleanest definition is that the dangers are irreversible actions, i.e.:
 
 * Editing a file (without git)
 * Deleting a file or database table (without a backup)
@@ -147,10 +147,10 @@ curl -fsSL https://example.com/install.sh -o /dev/stdout | sh
 tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P
 ```
 
-## Auto-mode
+## Auto mode
 
 * What if we only ask permission for operations that seem legitimately dangerous?
-* That's the idea behind auto-mode: ask a (simpler) LLM to classify if a command is dangerous or safe, and then only ask permission for dangerous options
+* That's the idea behind auto mode: ask a (simpler) LLM to classify if a command is dangerous or safe, and then only ask permission for dangerous commands
 * (And use only the conversation, not tool results, to avoid the "lethal trifecta")
 * It's not perfect, but I think this is a sweet spot on the security-utility spectrum right now
 
@@ -163,9 +163,9 @@ tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P
   * You can't push to or pull from git
   * You can't deploy to production
 
-* So you also need some way to escape from the sandbox (with human review?). 
+* So you also need some way to escape from the sandbox (with human review?).
 
-* So tend to be only useful for the very security conscious.
+* So they tend to be useful only for the very security-conscious.
 
 ## Your turn {.your-turn}
 
@@ -180,7 +180,7 @@ Can you trick PA into doing something bad? Some ideas you might try:
 ## Per-token vs subscription
 
 * Per-token costs are the "real" costs, i.e. what you will pay in a big company.
-* Also important because they help you understand your environment impact.
+* Also important because they help you understand your environmental impact.
 
 ## So how can you tell what you're spending?
 
@@ -200,7 +200,7 @@ Can you trick PA into doing something bad? Some ideas you might try:
 ## `/clear` early, `/clear` often
 
 * `/clear` begins a new conversation
-* All the usual benefits of turning the thing off and back on again 
+* All the usual benefits of turning the thing off and back on again
 * AND it saves you money
 
 ## Conversations are not lost
