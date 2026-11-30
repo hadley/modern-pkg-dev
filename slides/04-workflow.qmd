@@ -5,7 +5,7 @@ title: "Workflow"
 ## Goals
 
 * Introduce key AI-powered workflows
-* Show my workflow by fixing testthat issues 😂
+* Show my workflow by fixing some of my issues 😂
 
 ## General principles
 
@@ -28,9 +28,9 @@ title: "Workflow"
 
 ## Example workflow
 
-> Fix <https://github.com/r-lib/testthat/issues/2344>
+> Fix <https://github.com/tidyverse/dplyr/issues/7786>
 
-> Fix <https://github.com/r-lib/testthat/issues/2317>
+> Fix <https://github.com/r-lib/rlang/issues/1649>
 
 ## Basic advice
 
