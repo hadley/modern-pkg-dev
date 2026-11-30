@@ -1,5 +1,6 @@
 ---
-title: "Modern package development with Positron + AI"
+title: "Modern package development "
+subtitle: with Positron + AI
 ---
 
 > November 30, 2026, 1:30pm
