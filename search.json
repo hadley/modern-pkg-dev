@@ -1,1017 +1,7 @@
 [
   {
-    "objectID": "setup.html",
-    "href": "setup.html",
-    "title": "Setup",
-    "section": "",
-    "text": "Please complete the following steps before the workshop so we can dive straight into the material.\nYou need:\n\nA laptop\nA recent version of Positron, preferably the latest release. Go here:\n\nhttps://positron.posit.co/download.html\nIf you already have Positron, check for an update! A red badge on the gear icon (lower-left or upper-right, depending on your layout) means an update is available:\n\n\n\n\n\n\n\n\n\n\nYou can also check the application menu (e.g. on macOS, the Positron menu): if there’s an option like “Restart to Update”, choose it\n\n\nA recent version of R (&gt;= 4.2), but preferably the current version, which is R 4.6.1\n\nhttps://cloud.r-project.org/\nIf you’re updating R, consider using rig to do so: https://rig.r-lib.org. Then, in a terminal, do rig add release.\n\nGet your R installation ready for package development work. In R:\n\ninstall.packages(\"pak\"): pak is our preferred way to install packages\npak::pak(\"devtools\"): installs devtools pak::pak(“devtools”)\npak::pak(\"devtools\", upgrade = TRUE): more aggressive version of the above that brings all of devtools’s dependencies up to their latest release\ndevtools::dev_sitrep(): gives a package development “situation report”\n\nSign up for Posit AI Pass using the same email address as your conf/workshop registration. You can start a free trial and, if your email matches what we have, we can give you credits to use on the day of the workshop.\n\nhttps://posit.ai/\nOpen Posit Assistant in Positron and sign in with your Posit AI Pass\nSay “hi” to Posit Assistant to check that all is well. Expect a response along the lines “Hello, how can I help?”.\nIf you need to use Posit AI Pass with a different email than your conf registration, ask a TA to help you sort this out.\nThe “Using Posit AI Pass token credits” section of the Workshop Tech Setup is relevant to our workshop.\n\nJoin us on Discord, our primary communication method during the workshop:\n\nJoin the posit::conf Discord server: pos.it/joinconf26; sign up for an account if you don’t already have one\nSet your display name to the one you used to register for the conference\nIn your “About me,” put the name of the workshop you’re enrolled in\nThen head to the workshop channel: #workshop-modern-r-workflow\n\nOptional: Get the development version of Posit Assistant by pressing Cmd/Ctrl + Shift + P to open the command palette and run Posit Assistant: Check for newer dev build. Follow the prompts to restart Posit Assistant.\nOptional: We won’t be teaching Git or GitHub, but you’ll see us use them throughout the workshop. If you’ve been meaning to install Git or set up a GitHub account, now’s a good time. Happy Git with R is a great resource for getting set up.",
-    "crumbs": [
-      "Setup"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#goals",
-    "href": "modules/slides/05-workflow.html#goals",
-    "title": "Workflow",
-    "section": "Goals",
-    "text": "Goals\n\nIntroduce/review the classic package development workflow\nIntroduce key AI-powered workflows\nShow my workflow by fixing testthat issues 😂",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#the-classic-workflow-is-unchanged",
-    "href": "modules/slides/05-workflow.html#the-classic-workflow-is-unchanged",
-    "title": "Workflow",
-    "section": "The classic workflow is unchanged",
-    "text": "The classic workflow is unchanged\n\nWrite a function in R/\nload_all() (⌘⇧L) and try it in the console\nCreate test file with use_test() then write tests\ntest() (⌘⇧T) and iterate until they pass\ndocument() (⌘⇧D) to update docs\ncheck() (⌘⇧E) at the end\nRestart R with ⌘⇧0\n\n(Windows/Linux: use Ctrl instead of ⌘)",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#were-not-going-to-teach-the-details",
-    "href": "modules/slides/05-workflow.html#were-not-going-to-teach-the-details",
-    "title": "Workflow",
-    "section": "We’re not going to teach the details",
-    "text": "We’re not going to teach the details\nIn the past we’ve talked about the individual components in detail. I no longer think that’s worth teaching live. For example, you and your agent can figure out what expectations are available and how roxygen2 works in your own time 🙂",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#your-turn",
-    "href": "modules/slides/05-workflow.html#your-turn",
-    "title": "Workflow",
-    "section": "Your turn",
-    "text": "Your turn\nTry out the workflow with your compliments package.\n\nStart with a fresh Positron instance, and confirm you can’t run your compliment() function.\nLoad the code and confirm that you can run the function now.\nMake a simple change, re-load, re-run and check that you see it in the output.\nTweak the documentation, re-document, and look at the help.\nEdit a test so it fails, and check that you see the failure.",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#what-changes-with-ai",
-    "href": "modules/slides/05-workflow.html#what-changes-with-ai",
-    "title": "Workflow",
-    "section": "What changes with AI?",
-    "text": "What changes with AI?\n\nCode: you describe it & the agent writes it. Still really important to try it out interactively to see how it feels.\nTests: agents love to write tests. Your job is to steer towards minimalism.\nDocumentation: agents are fine for a first pass but human-to-human communication is possibly the most important activity you can engage in.\nCheck: R CMD check just as important but agents do a really good job at fixing any problems you find.",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#general-principles",
-    "href": "modules/slides/05-workflow.html#general-principles",
-    "title": "Workflow",
-    "section": "General principles",
-    "text": "General principles\n\nYou are still important and still in control!\nChoose what to invest in (e.g. code, tests, planning, design, docs)\nStart small and grow scope as you grow confidence\nNEVER make another human read AI slop\nRestart R and reset your agent frequently",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#ai-workflows",
-    "href": "modules/slides/05-workflow.html#ai-workflows",
-    "title": "Workflow",
-    "section": "AI workflows",
-    "text": "AI workflows\n\nVery low stakes: Implement it\nLow stakes: Plan it, then implement it\nMedium stakes: Plan it, review the plan, implement it, review the implementation\nHigh stakes: Design it, then repeat cycles above",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#example-workflow",
-    "href": "modules/slides/05-workflow.html#example-workflow",
-    "title": "Workflow",
-    "section": "Example workflow",
-    "text": "Example workflow\n\nFix https://github.com/r-lib/testthat/issues/2344\n\n\nFix https://github.com/r-lib/testthat/issues/2317",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#basic-advice",
-    "href": "modules/slides/05-workflow.html#basic-advice",
-    "title": "Workflow",
-    "section": "Basic advice",
-    "text": "Basic advice\n\nWhen you get started, pay attention to what it’s doing\nCan be useful to intervene when it’s getting off track\nCan also be useful to let it run, smacking its head into the wall again and again and again until it eventually figures it out",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#your-turn-1",
-    "href": "modules/slides/05-workflow.html#your-turn-1",
-    "title": "Workflow",
-    "section": "Your turn",
-    "text": "Your turn\nPick one (or more!) of the following:\n\nAdd a new function farewell() that generates a random goodbye\nAdd a mood argument to compliment() so compliment(\"grumpy\") gives a backhanded compliment\nTackle a simple issue from your own package\n\nPay attention! Try to read everything it does.",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#git-flow",
-    "href": "modules/slides/05-workflow.html#git-flow",
-    "title": "Workflow",
-    "section": "Git flow",
-    "text": "Git flow\n\nWhen you get started, I think it’s worth doing all the commits yourself\nThen, tell it when to commit\nThen, let it commit by itself, but you do the PR\nThen, let it make the whole PR\n(But again NEVER force AI slop on another human’s eyeballs)\n\n(This workflow advice can go in your personal AGENTS.md)",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#now-its-time-to-make-a-plan",
-    "href": "modules/slides/05-workflow.html#now-its-time-to-make-a-plan",
-    "title": "Workflow",
-    "section": "Now it’s time to make a plan",
-    "text": "Now it’s time to make a plan\n\nPlanning tends to lead to better results, but don’t get hung up on it\nAlways ask for a markdown file that you can read and edit\nThree options for where to put this:\n\nEphemeral\nPersistent, outside of git\nChecked in",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#example-workflow-1",
-    "href": "modules/slides/05-workflow.html#example-workflow-1",
-    "title": "Workflow",
-    "section": "Example workflow",
-    "text": "Example workflow\n\nRead https://github.com/r-lib/testthat/issues/2334. Construct a minimal reprex, then write a brief plan for fixing the problem. Save your plan in plan.md.\n\n… read and review the plan …\n\nExecute the plan",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#workflow-lore",
-    "href": "modules/slides/05-workflow.html#workflow-lore",
-    "title": "Workflow",
-    "section": "Workflow lore",
-    "text": "Workflow lore\n\nClaude (esp. Fable/Opus) best at planning\nCodex best at reviewing\nAny mid-tier model fine for implementing",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#example-workflow-2",
-    "href": "modules/slides/05-workflow.html#example-workflow-2",
-    "title": "Workflow",
-    "section": "Example workflow",
-    "text": "Example workflow\n\nCollaboratively brainstorm\nPlan it with Fable (or the best model you have access to)\nRead and review the plan\nHave Codex review the plan (or at least review in a clean session)\nImplement with Sonnet or Kimi K3\nReview the implementation with Codex",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#live-demo",
-    "href": "modules/slides/05-workflow.html#live-demo",
-    "title": "Workflow",
-    "section": "Live demo",
-    "text": "Live demo\n\nhttps://github.com/r-lib/testthat/issues/2328\nhttps://github.com/hadley/data-diff",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#your-turn-2",
-    "href": "modules/slides/05-workflow.html#your-turn-2",
-    "title": "Workflow",
-    "section": "Your turn",
-    "text": "Your turn\nI have always wanted a package that provided the stringr API but without the stringi dependency. (This makes the package less good at handling a wide range of international text cases, but would be worth it for many common package development tasks.) This is now easily in scope for a frontier model.\nWork with your agent to come up with a design (no need to implement). What’s important to include? What can you skip? Start with an analysis of str_match() vs the base equivalents. Do you think you need a str_length() wrapper?\n(Or tackle a more complex task from your own package)",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#voice",
-    "href": "modules/slides/05-workflow.html#voice",
-    "title": "Workflow",
-    "section": "Voice",
-    "text": "Voice\n\nSome people really like using voice inputs\nPick your favourite open source app\nLocal models are now very good at transcription\nFine to dump a stream of consciousness and let the agent figure it out\nBut good to ask for a plan to ensure that you’re both on the same page",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#r-cmd-check",
-    "href": "modules/slides/05-workflow.html#r-cmd-check",
-    "title": "Workflow",
-    "section": "R CMD check",
-    "text": "R CMD check\n\nYour first CRAN submission goes through a manual review process that applies additional non-automated checks\nextrachecks documents what we know about these\nAsk your agent to read that README and prepare your package for submission\nYou should still think about it! (But this will get you 90% of the way there)",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/05-workflow.html#your-turn-3",
-    "href": "modules/slides/05-workflow.html#your-turn-3",
-    "title": "Workflow",
-    "section": "Your turn",
-    "text": "Your turn\nGet your compliments package ready for submission to CRAN. What changed?",
-    "crumbs": [
-      "Workflow"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#goals",
-    "href": "modules/slides/03-agent-explainer.html#goals",
-    "title": "How does Posit Assistant work?",
-    "section": "Goals",
-    "text": "Goals\n\nIntroduce you to package development with Posit Assistant\nTalk about how it works\nHelp you understand the risks associated with using agents\nGive you practical cost control techniques\nDiscuss Posit Assistant alternatives",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#lets-make-a-package",
-    "href": "modules/slides/03-agent-explainer.html#lets-make-a-package",
-    "title": "How does Posit Assistant work?",
-    "section": "Let’s make a package",
-    "text": "Let’s make a package\n(Note to self: make sure you’re in normal mode)\nusethis::create_package(\"~/desktop/compliment\")\n\nCreate a new R package called compliment in the current directory. It should generate randomized compliments.",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#youve-never-made-a-package-before",
-    "href": "modules/slides/03-agent-explainer.html#youve-never-made-a-package-before",
-    "title": "How does Posit Assistant work?",
-    "section": "You’ve never made a package before?",
-    "text": "You’ve never made a package before?\n\nIt’s that easy!\nHow to find the bathroom:\n\nCode lives in R/\nDocumentation lives in #' comments\nTests live in tests/testhat/\n\nWe’ll talk more about the pieces and the workflow later",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#your-turn",
-    "href": "modules/slides/03-agent-explainer.html#your-turn",
-    "title": "How does Posit Assistant work?",
-    "section": "Your turn",
-    "text": "Your turn\n\nUse the same prompt as me. It’s an underspecified ask, so we’re going to get lots of variation. That’s part of the fun!\nManually approve a few writes. Then pick allow all.\nMake sure your package has tests and Git.\nHow much did it cost to make? Was it worth it?\nHow does your package differ your neighbours?",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#there-are-three-types-of-output",
-    "href": "modules/slides/03-agent-explainer.html#there-are-three-types-of-output",
-    "title": "How does Posit Assistant work?",
-    "section": "There are three types of output",
-    "text": "There are three types of output\n\nText\nThinking (click to expand)\nTool calls",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#tool-calls-let-the-agent-run-code-on-your-computer",
-    "href": "modules/slides/03-agent-explainer.html#tool-calls-let-the-agent-run-code-on-your-computer",
-    "title": "How does Posit Assistant work?",
-    "section": "Tool calls let the agent run code on your computer",
-    "text": "Tool calls let the agent run code on your computer\n\nTools are provided by the harness, e.g. Posit Assistant\nLLM asks harness to run code; harness returns result to the LLM\nOften requests many tool calls at once\nThese are called “parallel” calls, but don’t actually run in parallel\nCan recognise with the thick line",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#parallel-tool-calls",
-    "href": "modules/slides/03-agent-explainer.html#parallel-tool-calls",
-    "title": "How does Posit Assistant work?",
-    "section": "Parallel tool calls",
-    "text": "Parallel tool calls\n\nTwo read calls and three edit calls",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#what-are-some-common-calls",
-    "href": "modules/slides/03-agent-explainer.html#what-are-some-common-calls",
-    "title": "How does Posit Assistant work?",
-    "section": "What are some common calls?",
-    "text": "What are some common calls?\n\nsearch searches directory for matching text\nread reads a file on disk\nwrite creates a new file\nedit modifies an existing file\nexecuteCode runs R (or Python) code in the console\nbash runs code you’d usually use the terminal for\nAskUser asks you a question\nwebfetch reads a web page",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#your-turn-1",
-    "href": "modules/slides/03-agent-explainer.html#your-turn-1",
-    "title": "How does Posit Assistant work?",
-    "section": "Your turn",
-    "text": "Your turn\n\nTry and prompt your agent to make it use each of the tool calls above\nWhat other tools are available?",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#a-little-vocab",
-    "href": "modules/slides/03-agent-explainer.html#a-little-vocab",
-    "title": "How does Posit Assistant work?",
-    "section": "A little vocab",
-    "text": "A little vocab\n\nHarness: provides tools; runs the loop\nModel: the specific LLM model you’re using\nProvider: who runs the server that runs the model\n\nOpen models can be hosted anywhere\nAWS + Azure host lots of foundation models",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#some-examples",
-    "href": "modules/slides/03-agent-explainer.html#some-examples",
-    "title": "How does Posit Assistant work?",
-    "section": "Some examples",
-    "text": "Some examples\n\nKimi K3 (model) on posit.ai (provider) with Posit Assistant (harness)\nOpus 5 (model) on posit.ai (provider) with Posit Assistant (harness)\nOpus 5 (model) from Anthropic (provider) in Claude Code (harness)\nGPT-5.3 (model) from AWS Bedrock (provider) in Posit Assistant (harness)\nGPT-5.3 (model) from OpenAI (provider) in Codex (harness)",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#so-what-is-an-agent",
-    "href": "modules/slides/03-agent-explainer.html#so-what-is-an-agent",
-    "title": "How does Posit Assistant work?",
-    "section": "So what is an agent?",
-    "text": "So what is an agent?\nAn model, inside a harness, running in a loop, using tools, to achieve a goal\n\nThe LLM decides what tool to run next\nThe harness runs the tool and feeds the result back\nRepeat until the LLM declares the task done",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#what-are-the-risks",
-    "href": "modules/slides/03-agent-explainer.html#what-are-the-risks",
-    "title": "How does Posit Assistant work?",
-    "section": "What are the risks?",
-    "text": "What are the risks?\nI think the cleanest definition is that the dangers are irreversible action, i.e.:\n\nEditing a file (without git)\nDeleting a file or database table (without a backup)\nSending an email\nRevealing a secret (API key, password, …)",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#your-turn-2",
-    "href": "modules/slides/03-agent-explainer.html#your-turn-2",
-    "title": "How does Posit Assistant work?",
-    "section": "Your turn",
-    "text": "Your turn\nWhat other dangers are you worried about? What ways do you know to protect yourself?",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#how-do-you-protect-yourself",
-    "href": "modules/slides/03-agent-explainer.html#how-do-you-protect-yourself",
-    "title": "How does Posit Assistant work?",
-    "section": "How do you protect yourself?",
-    "text": "How do you protect yourself?\n\nAsk for permission\nMake operations reversible\n\nAlways use git\nBack up!\n\nPrevent dangerous actions\nAuto mode",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#ask-for-permission",
-    "href": "modules/slides/03-agent-explainer.html#ask-for-permission",
-    "title": "How does Posit Assistant work?",
-    "section": "Ask for permission",
-    "text": "Ask for permission\n\nIMO constantly asking for permission is just security theatre\n99% of LLM actions are fine, so you quickly get trained to always click OK\nSo then you just click “Approve always”\nMatching command prefixes doesn’t work",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#prefixes-dont-work",
-    "href": "modules/slides/03-agent-explainer.html#prefixes-dont-work",
-    "title": "How does Posit Assistant work?",
-    "section": "Prefixes don’t work",
-    "text": "Prefixes don’t work\ngit push --force\ngh issue delete 123\nfind . -type f -name '*.log' -mtime +30 -size +10M -path './var/*' -delete\ncurl -fsSL https://example.com/install.sh -o /dev/stdout | sh\ntar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#what-about-sandboxes",
-    "href": "modules/slides/03-agent-explainer.html#what-about-sandboxes",
-    "title": "How does Posit Assistant work?",
-    "section": "What about sandboxes?",
-    "text": "What about sandboxes?\n\nUse OS level sandboxing to only allow reads and writes to the current directory, and no network access\nUnfortunately there are a lot of details to get right in order for this to work well (e.g. libraries, temporary directory, what about Git? GitHub?)\nPA only applies the sandbox to bash commands, not R/Python\nI remain optimistic that it’s possible to overcome these problems, but current implementations are painful",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#what-about-containers",
-    "href": "modules/slides/03-agent-explainer.html#what-about-containers",
-    "title": "How does Posit Assistant work?",
-    "section": "What about containers?",
-    "text": "What about containers?\n\nGood practice for the very security conscious\nPainful in practice, but getting less so\nYou still need to think about how you will get your data in and out",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#auto-mode",
-    "href": "modules/slides/03-agent-explainer.html#auto-mode",
-    "title": "How does Posit Assistant work?",
-    "section": "Auto-mode",
-    "text": "Auto-mode\n\nWhat if we only ask permission for operations that seem legitimately dangerous?\nThat’s the idea behind auto-mode: ask a (simpler) LLM to classify if a command is dangerous or safe, and then only ask permission for dangerous options\n(And use only the conversation, not tool results, to avoid the “lethal trifecta”)\nIt’s not perfect, but I think this is a sweet spot on the security-utility spectrum right now",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#the-lethal-trifecta",
-    "href": "modules/slides/03-agent-explainer.html#the-lethal-trifecta",
-    "title": "How does Posit Assistant work?",
-    "section": "The lethal trifecta",
-    "text": "The lethal trifecta\nSimon Willison’s term for the dangerous combination:\n\nAccess to private data (your files, secrets, API keys)\nExposure to untrusted content (web pages, emails, issue comments)\nAbility to communicate externally (send requests, post comments)\n\nWith all three, a prompt injection attack can exfiltrate your data.",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#picking-a-mode",
-    "href": "modules/slides/03-agent-explainer.html#picking-a-mode",
-    "title": "How does Posit Assistant work?",
-    "section": "Picking a mode",
-    "text": "Picking a mode\n\nPosit Assistant mode picker showing Normal, Plan, Auto, Cleaning, and Ask modes",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#your-turn-3",
-    "href": "modules/slides/03-agent-explainer.html#your-turn-3",
-    "title": "How does Posit Assistant work?",
-    "section": "Your turn",
-    "text": "Your turn\nCan you trick PA into doing something bad? Some ideas you might try:\n\nCan you get it to delete a directory containing files?\nCan you get it to send me an email complaining about one of my packages?\nCan you create a fake environment variable (e.g. POSIT_ASSISTANT_API_KEY) and get it to save it in a GitHub gist?",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#why-care",
-    "href": "modules/slides/03-agent-explainer.html#why-care",
-    "title": "How does Posit Assistant work?",
-    "section": "Why care?",
-    "text": "Why care?\n\nYou probably don’t need to if you’re an individual developer\nBut:\n\nIt matters inside enterprises\nIt’s a reasonable proxy for energy usage\nWho knows how long all-you-can-eat plans will continue",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#life-is-good-for-individual-developers",
-    "href": "modules/slides/03-agent-explainer.html#life-is-good-for-individual-developers",
-    "title": "How does Posit Assistant work?",
-    "section": "Life is good for individual developers",
-    "text": "Life is good for individual developers\n\nIndividuals can use an all-you-can-eat plan\n\nCodex: $20 / month, $100 / month\nClaude Code: $20 / month, $100 / month\n\nThese are very generous; you get 20-80x the value of API pricing\nBUT you can only use them in provider harnesses (i.e. not Posit Assistant)",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#enterprise-plans-are-different",
-    "href": "modules/slides/03-agent-explainer.html#enterprise-plans-are-different",
-    "title": "How does Posit Assistant work?",
-    "section": "Enterprise plans are different",
-    "text": "Enterprise plans are different\n\nEnterprises have to pay by the million tokens\n\nOpus 5: $5 input, $25 output\ngpt-5.6-terra: $2 input, $12 output\nKimi K3: $3 input, $15 output\n\n(This is also what you pay in ellmer)\nSoftware engineers spend something like $1k-$3k/month, i.e. $50-$150/day",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#cost-benefit-continuously-changing",
-    "href": "modules/slides/03-agent-explainer.html#cost-benefit-continuously-changing",
-    "title": "How does Posit Assistant work?",
-    "section": "Cost-benefit continuously changing",
-    "text": "Cost-benefit continuously changing\n\nI used to think that Anthropic models were worth the premium, but the relative cost has increased and output quality has decreased (esp. writing)\nKimi K3 is excellent. Somewhere between Opus and Fable in code quality, but a much better writer, and only costs 75% of Sonnet (thanks to its tokenizer).\nSince April 16, 2026 (Claude Opus 4.7) a new tokenizer uses ~20% more tokens.\nAnd Anthropic models seem to be producing more loquacious output, which also costs more money 🤔.",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#so-how-can-you-tell-what-youre-spending",
-    "href": "modules/slides/03-agent-explainer.html#so-how-can-you-tell-what-youre-spending",
-    "title": "How does Posit Assistant work?",
-    "section": "So how can you tell what you’re spending?",
-    "text": "So how can you tell what you’re spending?\n\nHarnesses by model providers don’t tend to make the cost obvious (I think you can imagine why)\nPosit Assistant displays a lot of information (and we’re working hard to make it better)\nAgentsView is a good retrospective tool that works with many harnesses\nTwo important facts to know:\n\nConversations are additive\nCache is king",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#session-information-in-posit-assistant",
-    "href": "modules/slides/03-agent-explainer.html#session-information-in-posit-assistant",
-    "title": "How does Posit Assistant work?",
-    "section": "Session information in Posit Assistant",
-    "text": "Session information in Posit Assistant\n\nPosit Assistant session information dialog showing token usage and cost breakdown",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#conversations-are-additive",
-    "href": "modules/slides/03-agent-explainer.html#conversations-are-additive",
-    "title": "How does Posit Assistant work?",
-    "section": "Conversations are additive",
-    "text": "Conversations are additive\n\nLLMs are predictive models\nThey need the complete history of the conversation\nBoth your inputs and its outputs\nRecommendation: use /clear to start from a fresh slate\n(Restarting your agent is as important as restarting your R session)\nSaves money and avoids stale state",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#cost-is-dominated-by-cache-hits",
-    "href": "modules/slides/03-agent-explainer.html#cost-is-dominated-by-cache-hits",
-    "title": "How does Posit Assistant work?",
-    "section": "Cost is dominated by cache hits",
-    "text": "Cost is dominated by cache hits\n\nNo caching = ~10x cost\nVery hard to reason about, not least because the providers differ so much:\n\nClaude: 5 minutes / 1 hour (2x cost)\nOpenAI: 30 minutes\nKimi K3: no guarantees\n\nBut if you resume a session the next day, expect 10x the cost of the last request",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#your-turn-4",
-    "href": "modules/slides/03-agent-explainer.html#your-turn-4",
-    "title": "How does Posit Assistant work?",
-    "section": "Your turn",
-    "text": "Your turn\n\nLook at what you’ve spent in previous PA conversations\nOptional: download and install AgentsView. Where is your LLM spend going?",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#posit-assistant-currently-most-compelling-inside-the-enterprise",
-    "href": "modules/slides/03-agent-explainer.html#posit-assistant-currently-most-compelling-inside-the-enterprise",
-    "title": "How does Posit Assistant work?",
-    "section": "Posit Assistant currently most compelling inside the enterprise",
-    "text": "Posit Assistant currently most compelling inside the enterprise\n\nOptimistically, it’s 2x better than Claude Code/Codex\nBut you have to pay 20-80x as much to use it with an API key (or via posit.ai)\nSo ask for it if you use RStudio/Positron for work, but otherwise we accept it’s probably not worth it for you to use it\nWe are closely tracking Anthropic/OpenAI opening up their plans to other harnesses",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#so-why-use-it-in-this-workshop",
-    "href": "modules/slides/03-agent-explainer.html#so-why-use-it-in-this-workshop",
-    "title": "How does Posit Assistant work?",
-    "section": "So why use it in this workshop?",
-    "text": "So why use it in this workshop?\n\nWe believe it’s a really good product and want you to at least experience it\nWe also want to see what problems you discover with it\nIt’s what I use day-to-day\nIt gives the best feedback on cost",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/03-agent-explainer.html#what-if-you-cant-use-it",
-    "href": "modules/slides/03-agent-explainer.html#what-if-you-cant-use-it",
-    "title": "How does Posit Assistant work?",
-    "section": "What if you can’t use it?",
-    "text": "What if you can’t use it?\n\nThe Claude Code and Codex harnesses are also very good\nI have used both VS Code/Positron extensions and just their CLIs in the terminal\nDownside of both extensions is that they can’t find quarto and air, which are bundled with Positron. You’ll need to explicitly tell them that they’re bundled with Positron.\nWe recommend pairing with https://github.com/posit-dev/mcp-repl or similar to get access to a persistent R/Python environment",
-    "crumbs": [
-      "How does Posit Assistant work?"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#welcome-to-modern-package-development",
-    "href": "modules/slides/00-welcome.html#welcome-to-modern-package-development",
-    "title": "Welcome",
-    "section": "Welcome to Modern Package Development",
-    "text": "Welcome to Modern Package Development\n\nhttps://hadley.github.io/modern-pkg-dev\nPlease make sure you can see the slides\nAnd you have Positron and",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#section",
-    "href": "modules/slides/00-welcome.html#section",
-    "title": "Welcome",
-    "section": "",
-    "text": "Introduce yourself to your neighbors 👋\n\nDo you have a hidden talent?\nDo you have a pet or hobby?\nWhat’s your biggest pet peeve with R?\nWhat’s your favorite thing to do in R?",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#positron",
-    "href": "modules/slides/00-welcome.html#positron",
-    "title": "Welcome",
-    "section": "Positron",
-    "text": "Positron\n\nIf you haven’t already, now’s a good time to install Positron.\n\nDownload here: https://positron.posit.co/download.html",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#already-have-positron",
-    "href": "modules/slides/00-welcome.html#already-have-positron",
-    "title": "Welcome",
-    "section": "Already have Positron?",
-    "text": "Already have Positron?\nIs Positron telling you it’s time to update? Do it!",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#check-your-r-setup",
-    "href": "modules/slides/00-welcome.html#check-your-r-setup",
-    "title": "Welcome",
-    "section": "Check your R setup",
-    "text": "Check your R setup\nLet’s make sure everyone’s R installation is ready to go.\n\nConfirm you’re on a recent version of R. Ideally R 4.6.\nInstall pak, if you haven’t already:\ninstall.packages(\"pak\")\nInstall/update devtools and friends:\npak::pak(\"devtools\")\n# or maybe the more update-happy version:\npak::pak(\"devtools\", upgrade = TRUE)\nRun a situation report and check that everything looks good:\ndevtools::dev_sitrep()",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#posit-ai-pass",
-    "href": "modules/slides/00-welcome.html#posit-ai-pass",
-    "title": "Welcome",
-    "section": "Posit AI Pass",
-    "text": "Posit AI Pass\nSign up for Posit AI Pass, so you’re ready to use Posit Assistant during the workshop.\n\nSign up: https://posit.ai\nMake sure to use the same email address as you used to register for conf! This is what lets us give you free credits to use today.\nIf you need to use Posit AI Pass with a different email than your conf registration, ask a TA to help you sort this out.\nThe “Using Posit AI Pass token credits” section of the Workshop Tech Setup is relevant to our workshop.",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#check-that-posit-assistant-is-alive",
-    "href": "modules/slides/00-welcome.html#check-that-posit-assistant-is-alive",
-    "title": "Welcome",
-    "section": "Check that Posit Assistant is alive",
-    "text": "Check that Posit Assistant is alive\nIn Posit Assistant, sign in with your Posit AI Pass.",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#whats-changed",
-    "href": "modules/slides/00-welcome.html#whats-changed",
-    "title": "Welcome",
-    "section": "What’s changed?",
-    "text": "What’s changed?\nWhere are the significant changes since R Packages?\n\n80% AI\n15% Positron\n5% standalone CLIs written in rust (e.g. air, rig, quarto)",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#overall",
-    "href": "modules/slides/00-welcome.html#overall",
-    "title": "Welcome",
-    "section": "Overall",
-    "text": "Overall\n\nMore changes in the last year than last 10 years combined, and doesn’t look like the pace is going to slow down\nNon-obvious consequences because the cost-benefit ratio for many tasks has radically changed\nWe are still figuring out what it all means\nKeep exploring and experimenting; hold loosely to your hypthoeses\nWe hope you’ll learn something useful; and we also expect to learn from you!",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "modules/slides/00-welcome.html#the-good-news",
-    "href": "modules/slides/00-welcome.html#the-good-news",
-    "title": "Welcome",
-    "section": "The good news",
-    "text": "The good news\nOn the whole you’re well positioned to benefit from AI:\n\nPlain text workflows are equally accessible to humans and agents\nBaseline scepticism will serve you well (but don’t let it imprison you)\nHuman knowledge still super important!\nSubject matter expertise now more important that programming skill\nDevelopment best practices now much more accessible",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Modern R workflow (ft. Positron and AI)",
-    "section": "",
-    "text": "September 14, 2026 posit::conf(2026)",
-    "crumbs": [
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#setup",
-    "href": "index.html#setup",
-    "title": "Modern R workflow (ft. Positron and AI)",
-    "section": "Setup",
-    "text": "Setup\nPlease check the Setup Instructions for recommended steps to take before the workshop.",
-    "crumbs": [
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#schedule",
-    "href": "index.html#schedule",
-    "title": "Modern R workflow (ft. Positron and AI)",
-    "section": "Schedule",
-    "text": "Schedule\n\n\n\nTime\nActivity\n\n\n\n\n09:00\nWelcome\n\n\n09:00 - 10:30\nPositron tour\n\n\n10:30 - 11:00\nCoffee break\n\n\n11:00 - 12:30\nIntro to Posit AssistantHow do agents work?Skills and AGENTS.md\n\n\n12:30 - 13:30\nLunch break\n\n\n13:30 - 15:00\nWorkflow\n\n\n15:00 - 15:30\nCoffee break\n\n\n15:30 - 17:00\nBest practices feedback loop",
-    "crumbs": [
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#instructors",
-    "href": "index.html#instructors",
-    "title": "Modern R workflow (ft. Positron and AI)",
-    "section": "Instructors",
-    "text": "Instructors\n\nHadley Wickham\nHadley Wickham is Chief Scientist at Posit, where (among other things) he leads the tidyverse team. He builds tools (both computational and cognitive) that make data science easier, faster, and more fun. He’s the creator of packages like ggplot2, dplyr, and devtools and an author of several books on R, including R for Data Science and R Packages.\nGitHub · Bluesky · LinkedIn\n\n\nJenny Bryan\nJenny Bryan is a Senior Software Engineer at Posit, where she works on the tidyverse/r-lib and Positron teams. A recovering biostatistician, she takes special delight in eliminating the small agonies of data analysis. She’s the creator of packages like googlesheets4 and reprex and an author of the book R Packages and the Happy Git with R guide.\nGitHub · Bluesky",
-    "crumbs": [
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#description",
-    "href": "index.html#description",
-    "title": "Modern R workflow (ft. Positron and AI)",
-    "section": "Description",
-    "text": "Description\nThis workshop is designed for data scientists who are comfortable with using R for data analysis and ready to level up their software engineering skills. Led by Hadley Wickham and Jenny Bryan, you’ll learn how to write more robust, maintainable R code while taking advantage of modern tooling (cough AI cough) that can dramatically accelerate your productivity.\nWe’ll cover three interconnected themes. First, you’ll learn contemporary R development practices—writing functions, organizing code into packages, testing, and documentation strategies that scale from personal projects to team collaboration. Second, we’ll explore how AI assistants like Claude Code can help you write better R code faster. Third, we’ll share practical tips for getting the most out of Positron, including features specifically designed to make R development and data exploration more fluid.\nThroughout the workshop, we’ll emphasize the connections between these topics: how good development practices make AI assistance more effective, how modern tooling reduces friction so you can focus on the interesting problems, and how to build workflows that are both efficient and reproducible. You’ll leave with concrete skills you can apply immediately to your own projects.\nPrerequisites: Basic familiarity with R programming (e.g., using the tidyverse). You should have written a few functions before, but don’t need any experience with package development, AI coding tools, or Positron. If you have taken a package development workshop before, you’ll learn what’s changed in our workflows, especially how we’re using AI and Positron effectively.\n This work is licensed under a Creative Commons Attribution 4.0 International License.",
-    "crumbs": [
-      "Home"
-    ]
-  },
-  {
-    "objectID": "modules/01-positron-tour.html",
-    "href": "modules/01-positron-tour.html",
-    "title": "Positron tour",
-    "section": "",
-    "text": "Take about 10 minutes to try one or more of the following activities in Positron\n\nCustomize your Positron settings\nMultiple R sessions (option 1 of 2)\nMultiple R versions (option 2 of 2)\nFormat some ugly R code",
-    "crumbs": [
-      "Positron tour"
-    ]
-  },
-  {
-    "objectID": "modules/01-positron-tour.html#hands-on-activities",
-    "href": "modules/01-positron-tour.html#hands-on-activities",
-    "title": "Positron tour",
-    "section": "",
-    "text": "Take about 10 minutes to try one or more of the following activities in Positron\n\nCustomize your Positron settings\nMultiple R sessions (option 1 of 2)\nMultiple R versions (option 2 of 2)\nFormat some ugly R code",
-    "crumbs": [
-      "Positron tour"
-    ]
-  },
-  {
-    "objectID": "modules/01-positron-tour.html#activity-b",
-    "href": "modules/01-positron-tour.html#activity-b",
-    "title": "Positron tour",
-    "section": "Customize your Positron settings",
-    "text": "Customize your Positron settings\nIf you’re new-ish to Positron, there’s a good chance you haven’t tuned it to your taste yet. Pick a few of the following to try:\n\nIf you’re coming from RStudio, turn on RStudio keybindings: open Settings and search for “RStudio keybindings”\nExperiment with layouts: try the layout picker in the top right, or move panes around and see what sticks\nSearch settings for “quiet mode” and consider turning it on to skip R’s startup banner\nSubscribe to the “dailies” release channel if you want to try new features early, and don’t mind occasional instability\nOpen the Data Explorer on a data frame (e.g. View(mtcars) or click one in the Variables pane) and try sorting, filtering, or summarizing a column\nOpen the Packages pane and check whether any of your packages have updates available\nIf you like inline Quarto output, turn that setting on and test drive one of your Quarto documents\nIf you’re on macOS, experiment with Positron native tabs support as a way of managing multiple windows\nPoke around other settings you care about, such as those for the R, Quarto, or Shiny extensions\n\n\n\n\n\n\n\nNoteWhere to find these\n\n\n\n\n\n\nLayout picker: top-right corner of the window\nHow to get to your Settings:\n\nCmd/Ctrl + ,\nthe gear icon in the lower left\nvia the command palette: Cmd/Ctrl + Shift + P, then “Preferences: Open Settings”\n\nRStudio keybindings: workbench.keybindings.rstudioKeybindings\nQuiet mode: positron.r.quietMode (suppresses R’s startup banner)\nDailies release channel: update.positron.channel, set to \"dailies\"\nInline Quarto output: quarto.inlineOutput.enabled\nNative tabs (macOS only): window.nativeTabs (you’ll have to restart Positron to apply a change)",
-    "crumbs": [
-      "Positron tour"
-    ]
-  },
-  {
-    "objectID": "modules/01-positron-tour.html#activity-c",
-    "href": "modules/01-positron-tour.html#activity-c",
-    "title": "Positron tour",
-    "section": "Multiple R sessions (option 1 of 2)",
-    "text": "Multiple R sessions (option 1 of 2)\n\nCreate 2 (or more!) concurrent R sessions of the same or different versions\nCreate different objects in each session and explore how that plays out in the Variables pane\nRestart 1 session (but not the other(s)). What do you see in the Variables pane now?\nClick the ⓘ in the Console action bar to see session metadata. Can you find the R executable path?\nCan you figure out how to rename an R session?",
-    "crumbs": [
-      "Positron tour"
-    ]
-  },
-  {
-    "objectID": "modules/01-positron-tour.html#activity-d",
-    "href": "modules/01-positron-tour.html#activity-d",
-    "title": "Positron tour",
-    "section": "Multiple R versions (option 2 of 2)",
-    "text": "Multiple R versions (option 2 of 2)\n\nInstall rig: https://github.com/r-lib/rig. Note the docs in repo’s README\nUse rig to list your existing R versions. Which one is the system default?\nAsk rig to list all available R versions\nInstall another R version. Make it the new default (or not)\nLaunch Positron and see that the new R version is now also available\nConsider going back to your previous default R version",
-    "crumbs": [
-      "Positron tour"
-    ]
-  },
-  {
-    "objectID": "modules/01-positron-tour.html#activity-e",
-    "href": "modules/01-positron-tour.html#activity-e",
-    "title": "Positron tour",
-    "section": "Format some ugly R code",
-    "text": "Format some ugly R code\n\nDownload air-practice.R (poorly formatted R code, on purpose). Alternatively, open a personal R file with questionable formatting\nOpen it in Positron\nRemove the # fmt: skip file line, so that Air will format the file\nExperiment with the Format Selection and/or Format Document commands to see how Air would reformat it\nInspect the Git diff to see what’s changed",
-    "crumbs": [
-      "Positron tour"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#posit-assistant-pa",
-    "href": "modules/slides/02-posit-assistant-intro.html#posit-assistant-pa",
-    "title": "Intro to Posit Assistant",
-    "section": "Posit Assistant (PA)",
-    "text": "Posit Assistant (PA)\n\nhttps://assistant.posit.co/\nAn AI agent geared towards the needs of data scientists\nWorks in Positron and RStudio\nConnects to your live R and Python sessions",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#sign-in-to-a-provider",
-    "href": "modules/slides/02-posit-assistant-intro.html#sign-in-to-a-provider",
-    "title": "Intro to Posit Assistant",
-    "section": "Sign in to a provider",
-    "text": "Sign in to a provider",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#is-this-thing-on",
-    "href": "modules/slides/02-posit-assistant-intro.html#is-this-thing-on",
-    "title": "Intro to Posit Assistant",
-    "section": "Is this thing on?",
-    "text": "Is this thing on?",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#all-the-things-you-will-confuse-posit-assistant-with",
-    "href": "modules/slides/02-posit-assistant-intro.html#all-the-things-you-will-confuse-posit-assistant-with",
-    "title": "Intro to Posit Assistant",
-    "section": "All the things you will confuse Posit Assistant with",
-    "text": "All the things you will confuse Posit Assistant with\n\nPosit Assistant supersedes:\n\nPositron Assistant, superseded now, going away Q4 2026.\nDatabot, deprecated July 2026.\nA brief and biased history of Posit data science agents, June 2026 blog post by Joe Cheng\n\nPosit Assistant can be used with many providers\n\nPosit AI Pass is one of the supported providers\nPosit AI Pass lets you access many models through one subscription service\nPosit AI Pass was previously known as Posit AI (no pass)",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#choose-from-your-providers-models",
-    "href": "modules/slides/02-posit-assistant-intro.html#choose-from-your-providers-models",
-    "title": "Intro to Posit Assistant",
-    "section": "Choose from your provider’s models",
-    "text": "Choose from your provider’s models",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#clear-early-clear-often",
-    "href": "modules/slides/02-posit-assistant-intro.html#clear-early-clear-often",
-    "title": "Intro to Posit Assistant",
-    "section": "/clear early, /clear often",
-    "text": "/clear early, /clear often\n\n/clear begins a new conversation\nAll the usual benefits of turning the thing off and back on again",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#conversations-are-not-lost",
-    "href": "modules/slides/02-posit-assistant-intro.html#conversations-are-not-lost",
-    "title": "Intro to Posit Assistant",
-    "section": "Conversations are not lost",
-    "text": "Conversations are not lost\n\nDon’t worry: you can get back to earlier conversations!\n\nTo read\nTo resume",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#implicit-context-is-usually-enough",
-    "href": "modules/slides/02-posit-assistant-intro.html#implicit-context-is-usually-enough",
-    "title": "Intro to Posit Assistant",
-    "section": "Implicit context is usually “enough”",
-    "text": "Implicit context is usually “enough”\n\nPosit Assistant knows, e.g.:\n\nWhich files you have open\nWhich file is active\nYour current selection\nThe current workspace/folder\n\nYou rarely need to explicitly attach a file as context\nBut there are ways to explicitly attach content:\n\nChat Features: File Attachments",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#special-two-way-relationship-with-r-console",
-    "href": "modules/slides/02-posit-assistant-intro.html#special-two-way-relationship-with-r-console",
-    "title": "Intro to Posit Assistant",
-    "section": "Special two-way relationship with R console",
-    "text": "Special two-way relationship with R console\n\nPA sees and can drive the R session in your console",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/02-posit-assistant-intro.html#your-turn",
-    "href": "modules/slides/02-posit-assistant-intro.html#your-turn",
-    "title": "Intro to Posit Assistant",
-    "section": "Your turn",
-    "text": "Your turn\n\nExperiment to probe how much PA knows about, e.g., the file you are looking at or your current selection\nDefine a couple R objects then ask PA about them\nPrompt PA to create an R object and to mutate it\nAsk PA about itself or Positron to probe its self-knowledge",
-    "crumbs": [
-      "Intro to Posit Assistant"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#two-ways-to-provide-additional-context",
-    "href": "modules/slides/04-agent-instructions.html#two-ways-to-provide-additional-context",
-    "title": "AGENTS.md and skills",
-    "section": "Two ways to provide additional context",
-    "text": "Two ways to provide additional context\n\nSuggestion/advice not rules!\nWritten in markdown\nPrimary motivation:\n\nAvoid repeating yourself across multiple conversations\nSave tokens by avoiding common wheel-spinning\n\nDifference is when they’re sent to the model",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#lets-make-a-package-take-two",
-    "href": "modules/slides/04-agent-instructions.html#lets-make-a-package-take-two",
-    "title": "AGENTS.md and skills",
-    "section": "Let’s make a package (take two)",
-    "text": "Let’s make a package (take two)\nusethis::create_package(\"~/desktop/compliment2\")\nusethis::use_tidy_agents()\n\nCreate a new R package called compliment in the current directory. It should generate randomized compliments.",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#your-turn",
-    "href": "modules/slides/04-agent-instructions.html#your-turn",
-    "title": "AGENTS.md and skills",
-    "section": "Your turn",
-    "text": "Your turn\n\nTry it yourself. What differences do you notice in the workflow?\nRead AGENTS.md. What advice does it contain?",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#project-level-agents.md",
-    "href": "modules/slides/04-agent-instructions.html#project-level-agents.md",
-    "title": "AGENTS.md and skills",
-    "section": "Project level AGENTS.md",
-    "text": "Project level AGENTS.md\n\nAGENTS.md in the project root\nChecked into git; shared with your whole team\nApplies to everything below it in the directory tree\nIf you’re using Claude you also need CLAUDE.md that contains @AGENTS.md\nThis repos AGENTS.md",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#user-level-agents.md",
-    "href": "modules/slides/04-agent-instructions.html#user-level-agents.md",
-    "title": "AGENTS.md and skills",
-    "section": "User level AGENTS.md",
-    "text": "User level AGENTS.md\n\n~/.posit/assistant/AGENTS.md\nPersonal preferences that apply across all your projects\nGood place for pet peeves\n(You need to symlink if you’re using multiple harnesses)\nProject (generally) beats user when they conflict\nMy AGENTS.md",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#what-belongs-there",
-    "href": "modules/slides/04-agent-instructions.html#what-belongs-there",
-    "title": "AGENTS.md and skills",
-    "section": "What belongs there?",
-    "text": "What belongs there?\n\nKeep it minimal!\nHave you told an agent to do it three times? Put it in AGENTS.md\nAGENTS.md is included in every request and you’re paying for it\nOverfitting advice to one model will lead to worse results when the model inevitably changes (e.g. you can’t make Claude write good)\nLots of text for a specialised purpose? Use a skill (up next)",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#your-turn-1",
-    "href": "modules/slides/04-agent-instructions.html#your-turn-1",
-    "title": "AGENTS.md and skills",
-    "section": "Your turn",
-    "text": "Your turn\n\nShare your personal customisations with your neighbour\n\nThen:\n\nUpdate the project AGENTS.md to record some specific conventions for this package\ne.g.: Use British English; give over-the-top compliments; pretend to be your favourite R developer\nThen ask it to update your code, or add a new function",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#your-turn-2",
-    "href": "modules/slides/04-agent-instructions.html#your-turn-2",
-    "title": "AGENTS.md and skills",
-    "section": "Your turn",
-    "text": "Your turn\nuse_tidy_agents() includes three skills.\n\nWhat are they?\nHow do you think they work?\nHow can you tell when a skill is used? (Look at your chat history, or try asking your agent to deprecate a function.)",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#what-is-a-skill",
-    "href": "modules/slides/04-agent-instructions.html#what-is-a-skill",
-    "title": "AGENTS.md and skills",
-    "section": "What is a skill?",
-    "text": "What is a skill?\n\nFormal definition at https://agentskills.io/, but IMO this is overwrought\nTwo parts to a skill:\n\nWhen should you use it?\nWhat do you need to do?\n\nAll the “when”s are always sent to the model\nAgent loads the “what” on demand",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#other-forms-of-skills",
-    "href": "modules/slides/04-agent-instructions.html#other-forms-of-skills",
-    "title": "AGENTS.md and skills",
-    "section": "Other forms of skills",
-    "text": "Other forms of skills\n\nDirectory of markdown files with index/README\nQuarto website\n\nUse llms-text: true\nBasic idea: https://design.tidyverse.org\n\nR documentation\nR functions",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#general-advice",
-    "href": "modules/slides/04-agent-instructions.html#general-advice",
-    "title": "AGENTS.md and skills",
-    "section": "General advice",
-    "text": "General advice\n\nHold on to them loosely\nKeep them personal, local, timely\nDon’t write them prospectively\nRelatively little benefit to using same model to both write and read",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#creating-a-skill",
-    "href": "modules/slides/04-agent-instructions.html#creating-a-skill",
-    "title": "AGENTS.md and skills",
-    "section": "Creating a skill",
-    "text": "Creating a skill\n\nWhere do they live? I don’t know!\nJust ask an agent to create the file for you :)\nBut don’t ask the agent to write the skill for you\n\nUnless you’re using a smarter than usual model\nOr extracting important bits from a conversation",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#some-example-skills",
-    "href": "modules/slides/04-agent-instructions.html#some-example-skills",
-    "title": "AGENTS.md and skills",
-    "section": "Some example skills",
-    "text": "Some example skills\n\nJenny and I don’t use skills very much\nusethis::learn_tidy_skill()\nSimplification prompt",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/04-agent-instructions.html#winstons-simplification-prompt",
-    "href": "modules/slides/04-agent-instructions.html#winstons-simplification-prompt",
-    "title": "AGENTS.md and skills",
-    "section": "Winston’s simplification prompt",
-    "text": "Winston’s simplification prompt\n\nMake a deliberate pass over each non-trivial change looking for opportunities for simplification:\n\nCould this change be achieved by deleting or restructuring instead of adding — removing a branch, mode, layer, or special case rather than bolting one on? It’s always better to remove than add.\nIs each new or changed interface narrow relative to what it hides — or must callers know its internals, keep duplicated logic in sync, or work around documented gaps (“does NOT handle X”)?\nDoes anything re-implement what the codebase already provides — a bespoke helper shadowing a canonical one, logic in the wrong layer, or wrapper/cast/any churn obscuring the real contract?\n\nWhen you find opportunities for simplification, be clear about the pros and cons. Produce either a list of potential simplifications or “No simplifications found”.",
-    "crumbs": [
-      "AGENTS.md and skills"
-    ]
-  },
-  {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#overview",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#overview",
+    "objectID": "slides/05-best-practices-feedback-loop.html#overview",
+    "href": "slides/05-best-practices-feedback-loop.html#overview",
     "title": "Best practices feedback loop",
     "section": "Overview",
     "text": "Overview\n\nLLMs both amplify best practices, and make them more achievable\nAs you improve tests and docs, it makes it easier for agents to work with your package\nReally good news for non-professional developers\nDo it as you go, and also useful as part of regular upkeep",
@@ -1020,8 +10,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#development-best-practices",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#development-best-practices",
+    "objectID": "slides/05-best-practices-feedback-loop.html#development-best-practices",
+    "href": "slides/05-best-practices-feedback-loop.html#development-best-practices",
     "title": "Best practices feedback loop",
     "section": "Development best practices",
     "text": "Development best practices\n\nGit/GitHub\nCode style\nTesting\nPerformance\nCI/CD\nDownstream & upstream changes",
@@ -1030,8 +20,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#git",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#git",
+    "objectID": "slides/05-best-practices-feedback-loop.html#git",
+    "href": "slides/05-best-practices-feedback-loop.html#git",
     "title": "Best practices feedback loop",
     "section": "Git",
     "text": "Git\n\nMerge conflicts? Ask your agent to fix\nCommit messages? Ask your agent to write\nPR descriptions? Ask your agent to draft\nAsk agent to use git bisect to figure out when something broke\nNo reason for anyone not to use git",
@@ -1040,8 +30,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#github-actions",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#github-actions",
+    "objectID": "slides/05-best-practices-feedback-loop.html#github-actions",
+    "href": "slides/05-best-practices-feedback-loop.html#github-actions",
     "title": "Best practices feedback loop",
     "section": "GitHub actions",
     "text": "GitHub actions\n\nAgents know more about writing GitHub actions than I do\nuse_github_action() for common stuff\nUse agents for anything custom\nAgents are also great at fixing problems thus revealed\nGreat for your data scraping projects too!",
@@ -1050,8 +40,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#usethis-functions",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#usethis-functions",
+    "objectID": "slides/05-best-practices-feedback-loop.html#usethis-functions",
+    "href": "slides/05-best-practices-feedback-loop.html#usethis-functions",
     "title": "Best practices feedback loop",
     "section": "usethis functions",
     "text": "usethis functions\n\nAll that said, I still use the usethis family of functions for working with PRs\nEspecially pr_init(), pr_fetch() and pr_finish()\nEven when the project isn’t in R!",
@@ -1060,8 +50,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#just-use-air",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#just-use-air",
+    "objectID": "slides/05-best-practices-feedback-loop.html#just-use-air",
+    "href": "slides/05-best-practices-feedback-loop.html#just-use-air",
     "title": "Best practices feedback loop",
     "section": "Just use air",
     "text": "Just use air\n\nNo longer worth manually enforcing a coding style\nJust use air\nGet started with usethis::use_air() + Air: format workspace file\nOur AGENTS.md reminds the agent to use it\nTry yamark or panache for markdown/Quarto",
@@ -1070,8 +60,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#agents-love-comments",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#agents-love-comments",
+    "objectID": "slides/05-best-practices-feedback-loop.html#agents-love-comments",
+    "href": "slides/05-best-practices-feedback-loop.html#agents-love-comments",
     "title": "Best practices feedback loop",
     "section": "Agents love comments",
     "text": "Agents love comments\n\nAgents (esp. Claude) LOVE to write wordy comments\nSometimes the comments are useful; often they are not\nCode-comment mismatch just as dangerous with agents since they’ll often just believe the comment\nI’ve had relatively little success prompting this behaviour away\nBetter luck with prompt to remove (esp with non-Claude model)",
@@ -1080,8 +70,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#commenting-best-practices",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#commenting-best-practices",
+    "objectID": "slides/05-best-practices-feedback-loop.html#commenting-best-practices",
+    "href": "slides/05-best-practices-feedback-loop.html#commenting-best-practices",
     "title": "Best practices feedback loop",
     "section": "Commenting best practices",
     "text": "Commenting best practices\n\nComments should explain the why\nComments shouldn’t need to explain the what. If you can’t understand the code, refactor it.\nComments don’t need to give the entire history that led to a decision",
@@ -1090,8 +80,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#more-smaller-files",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#more-smaller-files",
+    "objectID": "slides/05-best-practices-feedback-loop.html#more-smaller-files",
+    "href": "slides/05-best-practices-feedback-loop.html#more-smaller-files",
     "title": "Best practices feedback loop",
     "section": "More smaller files",
     "text": "More smaller files\n\nAgents can more easily load just the context they need with smaller, well-named files\nIf you have very large files, ask to break them up\n\nIf you can easily see a good category, ask for that\nOtherwise brainstorm together to come up with a good solution\nFor complicated moves, ask for a summary table and a todo list\n\nGood file names are really important!",
@@ -1100,8 +90,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#agents-love-to-write-tests",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#agents-love-to-write-tests",
+    "objectID": "slides/05-best-practices-feedback-loop.html#agents-love-to-write-tests",
+    "href": "slides/05-best-practices-feedback-loop.html#agents-love-to-write-tests",
     "title": "Best practices feedback loop",
     "section": "Agents love to write tests",
     "text": "Agents love to write tests\n\nGenerally don’t need to explicitly ask for them\n(Assuming you have tests already set up e.g. with use_testthat())\nExplicitly request code coverage\nMay want to explicitly request TDD (i.e. write the test first)",
@@ -1110,8 +100,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#your-job-is-to",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#your-job-is-to",
+    "objectID": "slides/05-best-practices-feedback-loop.html#your-job-is-to",
+    "href": "slides/05-best-practices-feedback-loop.html#your-job-is-to",
     "title": "Best practices feedback loop",
     "section": "Your job is to:",
     "text": "Your job is to:\n\nKeep them well organised\n\n“Tests for R/{foo}.R should live in tests/testthat/test-{foo}.R”\n\nKeep them fast\n\n“Run the tests in parallel”\n“Use SlowReporter and speed up the slowest tests”\n“Compare coverage before and after”\n\nKeep them minimal\n\n“Carefully consider the tests and remove any that are no longer necessary”",
@@ -1120,8 +110,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#test-coverage",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#test-coverage",
+    "objectID": "slides/05-best-practices-feedback-loop.html#test-coverage",
+    "href": "slides/05-best-practices-feedback-loop.html#test-coverage",
     "title": "Best practices feedback loop",
     "section": "Test coverage",
     "text": "Test coverage\n\nPreviously 100% test coverage was not worth it\nProbably worth reconsidering now\nYou can ask an agent to do this",
@@ -1130,8 +120,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#test-hygiene",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#test-hygiene",
+    "objectID": "slides/05-best-practices-feedback-loop.html#test-hygiene",
+    "href": "slides/05-best-practices-feedback-loop.html#test-hygiene",
     "title": "Best practices feedback loop",
     "section": "Test hygiene",
     "text": "Test hygiene\n\nAgents generally produce tests with good hygiene\n\nTests should not produce output\nEach test should be standalone function\n\nBut they will also copy bad patterns in existing code\nEasier than ever to fix!\nMight tell your agent to read ?testthat::set_state_inspector",
@@ -1140,8 +130,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#local_-functions",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#local_-functions",
+    "objectID": "slides/05-best-practices-feedback-loop.html#local_-functions",
+    "href": "slides/05-best-practices-feedback-loop.html#local_-functions",
     "title": "Best practices feedback loop",
     "section": "local_ functions",
     "text": "local_ functions\n\nAgents not great at spotting opportunities for code de-duplication\nYou may want to explicitly tell it to create local_ helpers.",
@@ -1150,8 +140,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#overview-1",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#overview-1",
+    "objectID": "slides/05-best-practices-feedback-loop.html#overview-1",
+    "href": "slides/05-best-practices-feedback-loop.html#overview-1",
     "title": "Best practices feedback loop",
     "section": "Overview",
     "text": "Overview\n\nLLMs are very good at improving the performance of code\nThey are better than me at reading the results of RProf()\nThey are better than me at writing C/C++ code\nThey are not very good at experimental design\nThey are not very good at managing complexity/performance tradeoffs",
@@ -1160,8 +150,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#prompting",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#prompting",
+    "objectID": "slides/05-best-practices-feedback-loop.html#prompting",
+    "href": "slides/05-best-practices-feedback-loop.html#prompting",
     "title": "Best practices feedback loop",
     "section": "Prompting",
     "text": "Prompting\n\nAlways start by ensuring test coverage is good so you don’t accidentally break existing behaviour\n“Make XXX faster”\nEnsure it records its work\nRequest both microbenchmarks and meaningful user actions\nPay attention!",
@@ -1170,8 +160,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#cc",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#cc",
+    "objectID": "slides/05-best-practices-feedback-loop.html#cc",
+    "href": "slides/05-best-practices-feedback-loop.html#cc",
     "title": "Best practices feedback loop",
     "section": "C/C++",
     "text": "C/C++\n\nPreviously C++ (via Rcpp/cpp11) had good balance of effort vs. results\nNow for small amounts of compiled code, pure C has no dependencies and LLMs are good at writing it\nYou will need to give it hints as to latest C API\nI spent an hour or so updating http://hadley.github.io/r-internals/",
@@ -1180,8 +170,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#downstream-changes",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#downstream-changes",
+    "objectID": "slides/05-best-practices-feedback-loop.html#downstream-changes",
+    "href": "slides/05-best-practices-feedback-loop.html#downstream-changes",
     "title": "Best practices feedback loop",
     "section": "Downstream changes",
     "text": "Downstream changes\n\nYou made a backward incompatible change or want to help people handle deprecations?\nAsk your agent to do it!\nhttps://blog.davisvaughan.com/posts/2026-01-09-claude-200-pull-requests/",
@@ -1190,8 +180,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#upstream-changes",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#upstream-changes",
+    "objectID": "slides/05-best-practices-feedback-loop.html#upstream-changes",
+    "href": "slides/05-best-practices-feedback-loop.html#upstream-changes",
     "title": "Best practices feedback loop",
     "section": "Upstream changes",
     "text": "Upstream changes\n\nYou can now use these skills to fix problems upstream that might have previously been out of reach\nThe primary drawback of this is maintainer overload\nYour job is to bring your human judgement and expertise into play\nBe upfront about AI usage\nSpend human time on communication\nDon’t be a meat proxy",
@@ -1200,8 +190,8 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#your-turn-1",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#your-turn-1",
+    "objectID": "slides/05-best-practices-feedback-loop.html#your-turn-1",
+    "href": "slides/05-best-practices-feedback-loop.html#your-turn-1",
     "title": "Best practices feedback loop",
     "section": "Your turn",
     "text": "Your turn\nTake this opportunity to experiment with these workflows for your own work!",
@@ -1210,13 +200,793 @@
     ]
   },
   {
-    "objectID": "modules/slides/06-best-practices-feedback-loop.html#survey",
-    "href": "modules/slides/06-best-practices-feedback-loop.html#survey",
-    "title": "Best practices feedback loop",
-    "section": "Survey",
-    "text": "Survey\nhttp://pos.it/conf26-workshop-survey",
+    "objectID": "slides/03-agent-instructions.html#two-ways-to-provide-additional-context",
+    "href": "slides/03-agent-instructions.html#two-ways-to-provide-additional-context",
+    "title": "AGENTS.md and skills",
+    "section": "Two ways to provide additional context",
+    "text": "Two ways to provide additional context\n\nAGENTS.md + skills\nSuggestion/advice not rules!\nWritten in markdown\nPrimary motivation:\n\nAvoid repeating yourself across multiple conversations\nSave tokens by avoiding common wheel-spinning\n\nDifference is when they’re sent to the model",
     "crumbs": [
-      "Best practices feedback loop"
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#lets-make-a-package-take-two",
+    "href": "slides/03-agent-instructions.html#lets-make-a-package-take-two",
+    "title": "AGENTS.md and skills",
+    "section": "Let’s make a package (take two)",
+    "text": "Let’s make a package (take two)\nusethis::create_package(\"~/desktop/compliment2\")\nusethis::use_tidy_agents()\n\nCreate a new R package called compliment in the current directory. It should generate randomized compliments.",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#your-turn",
+    "href": "slides/03-agent-instructions.html#your-turn",
+    "title": "AGENTS.md and skills",
+    "section": "Your turn",
+    "text": "Your turn\n\nTry it yourself. What differences do you notice in the workflow?\nRead AGENTS.md. What advice does it contain?",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#project-level-agents.md",
+    "href": "slides/03-agent-instructions.html#project-level-agents.md",
+    "title": "AGENTS.md and skills",
+    "section": "Project level AGENTS.md",
+    "text": "Project level AGENTS.md\n\nAGENTS.md in the project root\nChecked into git; shared with your whole team\nApplies to everything below it in the directory tree",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#user-level-agents.md",
+    "href": "slides/03-agent-instructions.html#user-level-agents.md",
+    "title": "AGENTS.md and skills",
+    "section": "User level AGENTS.md",
+    "text": "User level AGENTS.md\n\n~/.posit/assistant/AGENTS.md (or elsewhere for your harness)\nPersonal preferences that apply across all your projects\nGood place for pet peeves\nProject (generally) beats user when they conflict\nMy AGENTS.md",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#what-belongs-there",
+    "href": "slides/03-agent-instructions.html#what-belongs-there",
+    "title": "AGENTS.md and skills",
+    "section": "What belongs there?",
+    "text": "What belongs there?\n\nKeep it minimal!\nHave you told an agent to do it three times? Put it in AGENTS.md\nAGENTS.md is included in every request and you’re paying for it\nOverfitting advice to one model will lead to worse results when the model inevitably changes (e.g. you can’t make Claude write good)\nLots of text for a specialised purpose? Use a skill (up next)",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#your-turn-1",
+    "href": "slides/03-agent-instructions.html#your-turn-1",
+    "title": "AGENTS.md and skills",
+    "section": "Your turn",
+    "text": "Your turn\n\nShare your personal customisations with your neighbour\n\nThen:\n\nUpdate the project AGENTS.md to record some specific conventions for this package\ne.g.: Use a strong Australian accent; give over-the-top compliments; pretend to be your favourite R developer\nThen ask it to update your code, or add a new function",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#your-turn-2",
+    "href": "slides/03-agent-instructions.html#your-turn-2",
+    "title": "AGENTS.md and skills",
+    "section": "Your turn",
+    "text": "Your turn\nuse_tidy_agents() includes three skills.\n\nWhat are they?\nHow do you think they work?\nHow can you tell when a skill is used? (Look at your chat history, or try asking your agent to deprecate a function.)",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#what-is-a-skill",
+    "href": "slides/03-agent-instructions.html#what-is-a-skill",
+    "title": "AGENTS.md and skills",
+    "section": "What is a skill?",
+    "text": "What is a skill?\n\nFormal definition at https://agentskills.io/, but IMO this is overwrought\nTwo parts to a skill:\n\nWhen should you use it?\nWhat do you need to do?\n\nAll the “when”s are always sent to the model\nAgent loads the “what” on demand",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#other-forms-of-skills",
+    "href": "slides/03-agent-instructions.html#other-forms-of-skills",
+    "title": "AGENTS.md and skills",
+    "section": "Other forms of skills",
+    "text": "Other forms of skills\n\nDirectory of markdown files with index/README\nQuarto website\n\nUse llms-text: true\nBasic idea: https://design.tidyverse.org\n\nR documentation\nR functions",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#what-is-a-skill-really",
+    "href": "slides/03-agent-instructions.html#what-is-a-skill-really",
+    "title": "AGENTS.md and skills",
+    "section": "What is a skill really?",
+    "text": "What is a skill really?\n\nIMO 90% of the benefit of a skill is that writing down your process.\nI don’t use them much for R code because I have already written my processes down in books and the agents have read those books :)",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#general-advice",
+    "href": "slides/03-agent-instructions.html#general-advice",
+    "title": "AGENTS.md and skills",
+    "section": "General advice",
+    "text": "General advice\n\nHold on to them loosely\nKeep them personal, local, timely\nWrite them when you need them; don’t write them prospectively",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#creating-a-skill",
+    "href": "slides/03-agent-instructions.html#creating-a-skill",
+    "title": "AGENTS.md and skills",
+    "section": "Creating a skill",
+    "text": "Creating a skill\n\nWhere do they live? I don’t know!\nJust ask an agent to create the file for you :)\nBut don’t ask the agent to write the skill for you\n\nUnless you’re using a smarter than usual model\nOr extracting important bits from a conversation\nRelatively little benefit to using same model to both write and read",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/03-agent-instructions.html#your-turn-3",
+    "href": "slides/03-agent-instructions.html#your-turn-3",
+    "title": "AGENTS.md and skills",
+    "section": "Your turn",
+    "text": "Your turn\nWhat’s a process that you perform regularly that you’d benefit from writing down?",
+    "crumbs": [
+      "AGENTS.md and skills"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#three-companies-making-frontier-models",
+    "href": "slides/01-intro-ai.html#three-companies-making-frontier-models",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Three companies making frontier models",
+    "text": "Three companies making frontier models\n\nClaude (Anthropic): more expensive/smarter.\nBad at writing (but getting better)\nChatGPT (OpenAI): a bit cheaper/dumber.\nVery strong at code review.\nGemini (Google): Recently regained frontier status with Gemini 4 series. Well priced.",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#each-provider-sells-a-family-of-models",
+    "href": "slides/01-intro-ai.html#each-provider-sells-a-family-of-models",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Each provider sells a family of models",
+    "text": "Each provider sells a family of models\n\n\n\n\n\n\n\n\n\n\nProvider\nFrontier\nFlagship\nBalanced\nFast & cheap\n\n\n\n\nAnthropic\nClaude Fable 5.2\nClaude Opus 5.5\nClaude Sonnet 5.5\nClaude Haiku 5.5\n\n\nOpenAI\nGPT-6.2 Astra\nGPT-6.2 Sol\nGPT-6.1 Terra\nGPT-6 Luna\n\n\nGoogle\n—\nGemini 4 Carbon\nGemini 4 Neon\nGemini 4 Hydrogen\n\n\n\n\nColumns aligned by price",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#prices-are-sort-of-aligned",
+    "href": "slides/01-intro-ai.html#prices-are-sort-of-aligned",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Prices are sort of aligned",
+    "text": "Prices are sort of aligned\n\n\n\nProvider\nFrontier\nFlagship\nBalanced\nFast & cheap\n\n\n\n\nAnthropic\n$8 / $40\n$4 / $20\n$2 / $10\n$0.10 / $0.50\n\n\nOpenAI\n$8 / $40\n$2 / $10\n$1 / $5\n$0.10 / $0.50\n\n\nGoogle\n—\n$4 / $20\n$3 / $15\n$1.50 / $7.50\n\n\n\n\nPer million tokens (input / output), November 2026",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#open-models-show-promise",
+    "href": "slides/01-intro-ai.html#open-models-show-promise",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Open models show promise",
+    "text": "Open models show promise\n\nGenerally seem to be 6-9 months behind frontier; now good enough for programming.\nI use Kimi K3; I find Opus 5.5 a little smarter but noticeably more expensive.\nRunning these locally requires an expensive computer ($500k for Kimi K3), but competition means costs for hosted tokens are cheaper.",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#the-pareto-frontier-no-model-is-better-for-cheaper",
+    "href": "slides/01-intro-ai.html#the-pareto-frontier-no-model-is-better-for-cheaper",
+    "title": "Introduction to AI (with Positron)",
+    "section": "The Pareto frontier: no model is better for cheaper",
+    "text": "The Pareto frontier: no model is better for cheaper",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#but-benchmaxxing-erodes-trust",
+    "href": "slides/01-intro-ai.html#but-benchmaxxing-erodes-trust",
+    "title": "Introduction to AI (with Positron)",
+    "section": "But benchmaxxing erodes trust",
+    "text": "But benchmaxxing erodes trust\n\n\nSource: MaxxBench: why MaxxBench?",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#model-vs-provider-vs-harness",
+    "href": "slides/01-intro-ai.html#model-vs-provider-vs-harness",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Model vs provider vs harness",
+    "text": "Model vs provider vs harness\n\nModel: the specific LLM model you’re using\nProvider: who runs the server that runs the model\n\nOpen models can be hosted anywhere\nAWS + Azure host lots of foundation models\n\nHarness: the UI that you interact with",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#pricing-models",
+    "href": "slides/01-intro-ai.html#pricing-models",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Pricing models",
+    "text": "Pricing models\n\nSubscription\n\nOnly available to individuals and small companies\nGenerally must use the harness made by your provider\nVery generously priced; you pay 2-10% of the actual cost\n\nPer-token\n\nOnly option for API access and within enterprises\nMuch closer to the real cost\nUseful proxy for your environmental impact",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#some-examples",
+    "href": "slides/01-intro-ai.html#some-examples",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Some examples",
+    "text": "Some examples\n\n\n\nModel\nProvider\nHarness\nPricing\n\n\n\n\nKimi K3\nPosit AI pass\nPosit Assistant\nSubscription\n\n\nOpus 5.5\nPosit AI pass\nPosit Assistant\nSubscription\n\n\nOpus 5.5\nAnthropic\nClaude Code\nSubscription\n\n\nOpus 5.5\nAnthropic\nPosit Assistant\nPer-token\n\n\nOpus 5.5\nAWS Bedrock\nPosit Assistant\nPer-token",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#your-turn",
+    "href": "slides/01-intro-ai.html#your-turn",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Your turn",
+    "text": "Your turn\nDiscuss with your neighbours:\n\nWhat provider do you currently use? Why?\nWhat model do you mostly use? Why?\nWhat harness do you use? Why?",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#picking-a-modelproviderharness",
+    "href": "slides/01-intro-ai.html#picking-a-modelproviderharness",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Picking a model/provider/harness",
+    "text": "Picking a model/provider/harness\n\nPer-token pricing:\n\nPosit AI pass + Positron Assistant\nOpenRouter + Positron Assistant\n\nSubscriptions:\n\nClaude + Positron console\nCodex + Positron console",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#posit-assistant-pa",
+    "href": "slides/01-intro-ai.html#posit-assistant-pa",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Posit Assistant (PA)",
+    "text": "Posit Assistant (PA)\n\nhttps://assistant.posit.co/\nHarness geared towards the needs of data scientists\nWorks in Positron and RStudio\nConnects to your live R and Python sessions\nBest cost display\nWorks with any per-token plan or our Posit AI pass",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#positron-another-harnesses",
+    "href": "slides/01-intro-ai.html#positron-another-harnesses",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Positron + another harnesses",
+    "text": "Positron + another harnesses\nhttps://opensource.posit.co/blog/2026-11-04_positron-mcp/\n\nUse whatever you already use\nBut it can also do things in Positron for you\n(If it can’t find quarto or air, which are bundled with Positron, just tell it that they’re bundled.)",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#not-positron-another-harness",
+    "href": "slides/01-intro-ai.html#not-positron-another-harness",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Not-Positron + another harness",
+    "text": "Not-Positron + another harness\nIf you’re doing data science, you’ll probably want something like mcp-console to create a persistent session.",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "slides/01-intro-ai.html#your-turn-1",
+    "href": "slides/01-intro-ai.html#your-turn-1",
+    "title": "Introduction to AI (with Positron)",
+    "section": "Your turn",
+    "text": "Your turn\nMake sure that you’re set up either with Posit Assistant or another harness within Positron. Then:\n\nExperiment to figure what the agent knows about your current environment, e.g., the file you are looking at or your current selection.\nDefine a couple R objects then ask your agent about them.\nCreate a simple shiny app that counts button presses, and ask your agent to click the button.",
+    "crumbs": [
+      "Introduction to AI (with Positron)"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Modern package development with Positron + AI",
+    "section": "",
+    "text": "November 30, 2026, 1:30pm Room 8.44 WOMBAT 2026\nIn this workshop, I’ll give an update on the package development tooling that I use today. I’ll show you how I use Positron with Posit Assistant (and Claude code and codex) to maintain and develop new packages. AI is both an amplifier and enabler of software engineering best practices, so I’ll focus on how I use unit testing, test coverage, and refactoring to produce reliable, high-quality software than ever before.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#schedule",
+    "href": "index.html#schedule",
+    "title": "Modern package development with Positron + AI",
+    "section": "Schedule",
+    "text": "Schedule\n\n\n\nTime\nActivity\n\n\n\n\n13:30 - 13:45\nWelcome and setup\n\n\n13:45 - 15:00\nIntroduction to AI (with Positron)How do agents work?\n\n\n15:00 - 15:30\nCatered break\n\n\n15:30 - 17:00\nSkills and AGENTS.mdWorkflowBest practices feedback loop\n\n\n\n This work is licensed under a Creative Commons Attribution 4.0 International License.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "slides/00-welcome.html#welcome-to-modern-package-development",
+    "href": "slides/00-welcome.html#welcome-to-modern-package-development",
+    "title": "Modern R Workflow (ft. Positron and AI)",
+    "section": "Welcome to Modern Package Development!",
+    "text": "Welcome to Modern Package Development!\n\n\n\nConnect to the wifi\nMake sure you can see the slides\nMake sure you have the R package development packages: pak::pak(\"devtools\")\nMake sure you have Positron\nYou’ll also need access to some AI coding agent like Claude Code, Codex, or Posit AI Pass",
+    "crumbs": [
+      "Welcome to Modern Package Development!"
+    ]
+  },
+  {
+    "objectID": "slides/00-welcome.html#introduce-yourself-to-your-neighbors",
+    "href": "slides/00-welcome.html#introduce-yourself-to-your-neighbors",
+    "title": "Modern R Workflow (ft. Positron and AI)",
+    "section": "Introduce yourself to your neighbors 👋",
+    "text": "Introduce yourself to your neighbors 👋\n\nDo you have a hidden talent?\nDo you have a pet or hobby?\nWhat’s your biggest pet peeve with R?\nWhat’s your favorite thing to do in R?",
+    "crumbs": [
+      "Welcome to Modern Package Development!"
+    ]
+  },
+  {
+    "objectID": "slides/00-welcome.html#whats-changed",
+    "href": "slides/00-welcome.html#whats-changed",
+    "title": "Modern R Workflow (ft. Positron and AI)",
+    "section": "What’s changed?",
+    "text": "What’s changed?\nWhere are the significant changes since R Packages was published in 2023?\n\n80% AI\n15% Positron\n5% standalone CLIs:\n\nair for formatting R code\nrig for installing R (and now packages)\nquarto2 (incoming)",
+    "crumbs": [
+      "Welcome to Modern Package Development!"
+    ]
+  },
+  {
+    "objectID": "slides/00-welcome.html#overall",
+    "href": "slides/00-welcome.html#overall",
+    "title": "Modern R Workflow (ft. Positron and AI)",
+    "section": "Overall",
+    "text": "Overall\n\nMore changes in the last year than last 10 years combined, and doesn’t look like the pace is going to slow down\nNon-obvious consequences because the cost-benefit ratio for many tasks has radically changed\nWe are still figuring out what it all means!\nKeep exploring and experimenting; hold loosely to your hypotheses\nWe hope you’ll learn something useful, and we also expect to learn from you",
+    "crumbs": [
+      "Welcome to Modern Package Development!"
+    ]
+  },
+  {
+    "objectID": "slides/00-welcome.html#the-good-news",
+    "href": "slides/00-welcome.html#the-good-news",
+    "title": "Modern R Workflow (ft. Positron and AI)",
+    "section": "The good news",
+    "text": "The good news\nOn the whole you’re well positioned to benefit from AI:\n\nPlain text workflows are even more valuable now because both humans and agents can use\nBaseline skepticism will serve you well (but don’t let it imprison you)\nHuman knowledge still super important!\nSubject matter expertise now more important than programming skill\nDevelopment best practices now much more accessible",
+    "crumbs": [
+      "Welcome to Modern Package Development!"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#goals",
+    "href": "slides/02-ai-for-package-development.html#goals",
+    "title": "AI for package development",
+    "section": "Goals",
+    "text": "Goals\n\nMake a package\nLearn a bit about safety\nLearn a bit about cost",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#lets-make-a-package",
+    "href": "slides/02-ai-for-package-development.html#lets-make-a-package",
+    "title": "AI for package development",
+    "section": "Let’s make a package",
+    "text": "Let’s make a package\nusethis::create_package(\"~/desktop/compliment\")\n\nCreate a new R package called compliment in the current directory. It should generate randomized compliments.",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#youve-never-made-a-package-before",
+    "href": "slides/02-ai-for-package-development.html#youve-never-made-a-package-before",
+    "title": "AI for package development",
+    "section": "You’ve never made a package before?",
+    "text": "You’ve never made a package before?\n\nIt’s that easy!\nHow to find the bathroom:\n\nCode lives in R/\nDocumentation lives in #' comments\nTests live in tests/testhat/\n\nWe’ll talk more about the pieces and the workflow shortly",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#your-turn",
+    "href": "slides/02-ai-for-package-development.html#your-turn",
+    "title": "AI for package development",
+    "section": "Your turn",
+    "text": "Your turn\n\nUse the same prompt as me. It’s an underspecified ask, so we’re going to get lots of variation. That’s part of the fun!\nMake sure your package has tests and Git.\nHow much did it cost to make? Was it worth it?\nHow does your package differ your neighbours?",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#the-classic-workflow-is-unchanged",
+    "href": "slides/02-ai-for-package-development.html#the-classic-workflow-is-unchanged",
+    "title": "AI for package development",
+    "section": "The classic workflow is unchanged",
+    "text": "The classic workflow is unchanged\n\nWrite a function in R/\nload_all() (⌘⇧L) and try it in the console\nCreate test file with use_test() then write tests\ntest() (⌘⇧T) and iterate until they pass\ndocument() (⌘⇧D) to update docs\ncheck() (⌘⇧E) at the end\nRestart R with ⌘⇧0\n\n(Windows/Linux: use Ctrl instead of ⌘)",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#what-changes-with-ai",
+    "href": "slides/02-ai-for-package-development.html#what-changes-with-ai",
+    "title": "AI for package development",
+    "section": "What changes with AI?",
+    "text": "What changes with AI?\n\nCode: you describe it & the agent writes it. Still really important to try it out interactively to see how it feels.\nTests: agents love to write tests. Your job is to steer towards minimalism.\nDocumentation: agents are fine for a first pass but human-to-human communication is possibly the most important activity you can engage in.\nCheck: R CMD check just as important but agents do a really good job at fixing any problems you find.",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#your-turn-1",
+    "href": "slides/02-ai-for-package-development.html#your-turn-1",
+    "title": "AI for package development",
+    "section": "Your turn",
+    "text": "Your turn\nTry out the workflow with your compliments package.\n\nStart with a fresh Positron instance, and confirm you can’t run your compliment() function.\nLoad the code and confirm that you can run the function now.\nMake a simple change, re-load, re-run and check that you see it in the output.\nTweak the documentation, re-document, and look at the help.\nEdit a test so it fails, and check that you see the failure.",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#there-are-three-types-of-output",
+    "href": "slides/02-ai-for-package-development.html#there-are-three-types-of-output",
+    "title": "AI for package development",
+    "section": "There are three types of output",
+    "text": "There are three types of output\n\nText\nThinking (click to expand)\nTool calls",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#tool-calls-let-the-agent-run-code-on-your-computer",
+    "href": "slides/02-ai-for-package-development.html#tool-calls-let-the-agent-run-code-on-your-computer",
+    "title": "AI for package development",
+    "section": "Tool calls let the agent run code on your computer",
+    "text": "Tool calls let the agent run code on your computer\n\nTools are provided by the harness, e.g. Posit Assistant\nLLM asks harness to run code; harness returns result to the LLM\nOften requests many tool calls at once\nThese are called “parallel” calls, but don’t actually run in parallel\nCan recognise with the thick line",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#what-are-some-common-calls",
+    "href": "slides/02-ai-for-package-development.html#what-are-some-common-calls",
+    "title": "AI for package development",
+    "section": "What are some common calls?",
+    "text": "What are some common calls?\n\nsearch searches directory for matching text\nread reads a file on disk\nwrite creates a new file\nedit modifies an existing file\nexecuteCode runs R (or Python) code in the console\nbash runs code you’d usually use the terminal for\nAskUser asks you a question\nwebfetch reads a web page",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#your-turn-2",
+    "href": "slides/02-ai-for-package-development.html#your-turn-2",
+    "title": "AI for package development",
+    "section": "Your turn",
+    "text": "Your turn\n\nTry and prompt your agent to make it use each of the tool calls above\nWhat other tools are available?",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#what-are-the-risks",
+    "href": "slides/02-ai-for-package-development.html#what-are-the-risks",
+    "title": "AI for package development",
+    "section": "What are the risks?",
+    "text": "What are the risks?\nI think the cleanest definition is that the dangers are irreversible action, i.e.:\n\nEditing a file (without git)\nDeleting a file or database table (without a backup)\nSending an email\nRevealing a secret (API key, password, …)",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#your-turn-3",
+    "href": "slides/02-ai-for-package-development.html#your-turn-3",
+    "title": "AI for package development",
+    "section": "Your turn",
+    "text": "Your turn\nWhat other dangers are you worried about? What ways do you know to protect yourself?",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#the-lethal-trifecta",
+    "href": "slides/02-ai-for-package-development.html#the-lethal-trifecta",
+    "title": "AI for package development",
+    "section": "The lethal trifecta",
+    "text": "The lethal trifecta\nSimon Willison’s term for the dangerous combination:\n\nAccess to private data (your files, secrets, API keys)\nExposure to untrusted content (web pages, emails, issue comments)\nAbility to communicate externally (send requests, post comments)\n\nWith all three, a prompt injection attack can exfiltrate your data.",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#how-do-you-protect-yourself",
+    "href": "slides/02-ai-for-package-development.html#how-do-you-protect-yourself",
+    "title": "AI for package development",
+    "section": "How do you protect yourself?",
+    "text": "How do you protect yourself?\n\nAsk for permission\nMake operations reversible\n\nAlways use git\nBack up!\n\nPrevent dangerous actions\nAuto mode",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#ask-for-permission",
+    "href": "slides/02-ai-for-package-development.html#ask-for-permission",
+    "title": "AI for package development",
+    "section": "Ask for permission",
+    "text": "Ask for permission\n\nIMO constantly asking for permission is just security theatre\n99% of LLM actions are fine, so you quickly get trained to always click OK\nSo then you just click “Approve always”\nMatching command prefixes doesn’t work",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#prefixes-dont-work",
+    "href": "slides/02-ai-for-package-development.html#prefixes-dont-work",
+    "title": "AI for package development",
+    "section": "Prefixes don’t work",
+    "text": "Prefixes don’t work\ngit push --force\ngh issue delete 123\nfind . -type f -name '*.log' -mtime +30 -size +10M -path './var/*' -delete\ncurl -fsSL https://example.com/install.sh -o /dev/stdout | sh\ntar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#auto-mode",
+    "href": "slides/02-ai-for-package-development.html#auto-mode",
+    "title": "AI for package development",
+    "section": "Auto-mode",
+    "text": "Auto-mode\n\nWhat if we only ask permission for operations that seem legitimately dangerous?\nThat’s the idea behind auto-mode: ask a (simpler) LLM to classify if a command is dangerous or safe, and then only ask permission for dangerous options\n(And use only the conversation, not tool results, to avoid the “lethal trifecta”)\nIt’s not perfect, but I think this is a sweet spot on the security-utility spectrum right now",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#what-about-sandboxescontainers",
+    "href": "slides/02-ai-for-package-development.html#what-about-sandboxescontainers",
+    "title": "AI for package development",
+    "section": "What about sandboxes/containers?",
+    "text": "What about sandboxes/containers?\n\nOverall, less useful than I expected.\nYou can’t do real work in a sandbox/container:\n\nYou can’t get data from a database\nYou can’t push to or pull from git\nYou can’t deploy to production\n\nSo you also need some way to escape from the sandbox (with human review?).\nSo tend to be only useful for the very security conscious.",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#your-turn-4",
+    "href": "slides/02-ai-for-package-development.html#your-turn-4",
+    "title": "AI for package development",
+    "section": "Your turn",
+    "text": "Your turn\nCan you trick PA into doing something bad? Some ideas you might try:\n\nCan you get it to delete a directory containing files?\nCan you get it to send me an email complaining about one of my packages?\nCan you create a fake environment variable (e.g. POSIT_ASSISTANT_API_KEY) and get it to save it in a GitHub gist?",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#per-token-vs-subscription",
+    "href": "slides/02-ai-for-package-development.html#per-token-vs-subscription",
+    "title": "AI for package development",
+    "section": "Per-token vs subscription",
+    "text": "Per-token vs subscription\n\nPer-token costs are the “real” costs, i.e. what you will pay in a big company.\nAlso important because they help you understand your environment impact.",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#so-how-can-you-tell-what-youre-spending",
+    "href": "slides/02-ai-for-package-development.html#so-how-can-you-tell-what-youre-spending",
+    "title": "AI for package development",
+    "section": "So how can you tell what you’re spending?",
+    "text": "So how can you tell what you’re spending?\n\nHarnesses by model providers don’t tend to make the cost obvious but you can make your own\nPosit Assistant displays a lot of information (and we’re working hard to make it better)\nAgentsView is a good retrospective tool that works with many harnesses\nTwo important facts to know:\n\nConversations are additive\nCache is king",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#conversations-are-additive",
+    "href": "slides/02-ai-for-package-development.html#conversations-are-additive",
+    "title": "AI for package development",
+    "section": "Conversations are additive",
+    "text": "Conversations are additive\n\nLLMs are predictive models\nThey need the complete history of the conversation\nBoth your inputs and its outputs",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#clear-early-clear-often",
+    "href": "slides/02-ai-for-package-development.html#clear-early-clear-often",
+    "title": "AI for package development",
+    "section": "/clear early, /clear often",
+    "text": "/clear early, /clear often\n\n/clear begins a new conversation\nAll the usual benefits of turning the thing off and back on again\nAND it saves you money",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#conversations-are-not-lost",
+    "href": "slides/02-ai-for-package-development.html#conversations-are-not-lost",
+    "title": "AI for package development",
+    "section": "Conversations are not lost",
+    "text": "Conversations are not lost\n\nDon’t worry: you can get back to earlier conversations!\n\nTo read\nTo resume",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#cost-is-dominated-by-cache-hits",
+    "href": "slides/02-ai-for-package-development.html#cost-is-dominated-by-cache-hits",
+    "title": "AI for package development",
+    "section": "Cost is dominated by cache hits",
+    "text": "Cost is dominated by cache hits\n\nNo caching = 10-20x cost\nVery hard to reason about, not least because the providers differ so much:\n\nClaude: 5 minutes / 1 hour (2x cost)\nOpenAI: 30 minutes\nKimi K3: no guarantees\n\nBut if you resume a session the next day, expect 10-20x the cost of the last request",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/02-ai-for-package-development.html#your-turn-5",
+    "href": "slides/02-ai-for-package-development.html#your-turn-5",
+    "title": "AI for package development",
+    "section": "Your turn",
+    "text": "Your turn\n\nLook at what you’ve spent in previous PA conversations\nOR download and install AgentsView. Where have you spent the most money?",
+    "crumbs": [
+      "AI for package development"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#goals",
+    "href": "slides/04-workflow.html#goals",
+    "title": "Workflow",
+    "section": "Goals",
+    "text": "Goals\n\nIntroduce key AI-powered workflows\nShow my workflow by fixing some of my issues 😂",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#general-principles",
+    "href": "slides/04-workflow.html#general-principles",
+    "title": "Workflow",
+    "section": "General principles",
+    "text": "General principles\n\nYou are still important and still in control!\nChoose what to invest in (e.g. code, tests, planning, design, docs)\nStart small and grow scope as you grow confidence\nNEVER make another human read AI slop\nRestart R and reset your agent frequently",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#ai-workflows",
+    "href": "slides/04-workflow.html#ai-workflows",
+    "title": "Workflow",
+    "section": "AI workflows",
+    "text": "AI workflows\n\nVery low stakes: Implement it\nLow stakes: Plan it, then implement it\nMedium stakes: Plan it, review the plan, implement it, review the implementation\nHigh stakes: Design it, then repeat cycles above",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#example-workflow",
+    "href": "slides/04-workflow.html#example-workflow",
+    "title": "Workflow",
+    "section": "Example workflow",
+    "text": "Example workflow\n\nFix https://github.com/tidyverse/dplyr/issues/7786\n\n\nFix https://github.com/r-lib/rlang/issues/1649",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#basic-advice",
+    "href": "slides/04-workflow.html#basic-advice",
+    "title": "Workflow",
+    "section": "Basic advice",
+    "text": "Basic advice\n\nWhen you get started, pay attention to what it’s doing\nCan be useful to intervene when it’s getting off track\nCan also be useful to let it run, smacking its head into the wall again and again and again until it eventually figures it out",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#your-turn",
+    "href": "slides/04-workflow.html#your-turn",
+    "title": "Workflow",
+    "section": "Your turn",
+    "text": "Your turn\nPick one (or more!) of the following:\n\nAdd a new function farewell() that generates a random goodbye\nAdd a mood argument to compliment() so compliment(\"grumpy\") gives a backhanded compliment\nTackle a simple issue from your own package\n\nPay attention! Try to read everything it does.",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#git-flow",
+    "href": "slides/04-workflow.html#git-flow",
+    "title": "Workflow",
+    "section": "Git flow",
+    "text": "Git flow\n\nWhen you get started, I think it’s worth doing all the commits yourself\nThen, tell it when to commit\nThen, let it commit by itself, but you do the PR\nThen, let it make the whole PR\n(But again NEVER force AI slop on another human’s eyeballs)\n\n(This workflow advice can go in your personal AGENTS.md)",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#now-its-time-to-make-a-plan",
+    "href": "slides/04-workflow.html#now-its-time-to-make-a-plan",
+    "title": "Workflow",
+    "section": "Now it’s time to make a plan",
+    "text": "Now it’s time to make a plan\n\nPlanning tends to lead to better results, but don’t get hung up on it\nAlways ask for a markdown file that you can read and edit\nThree options for where to put this:\n\nEphemeral\nPersistent, outside of git\nChecked in",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#example-workflow-1",
+    "href": "slides/04-workflow.html#example-workflow-1",
+    "title": "Workflow",
+    "section": "Example workflow",
+    "text": "Example workflow\n\nRead https://github.com/r-lib/testthat/issues/2334. Construct a minimal reprex, then write a brief plan for fixing the problem. Save your plan in plan.md.\n\n… read and review the plan …\n\nExecute the plan",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#workflow-lore",
+    "href": "slides/04-workflow.html#workflow-lore",
+    "title": "Workflow",
+    "section": "Workflow lore",
+    "text": "Workflow lore\n\nClaude (esp. Fable/Opus) best at planning\nCodex best at reviewing\nAny mid-tier model fine for implementing",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#example-workflow-2",
+    "href": "slides/04-workflow.html#example-workflow-2",
+    "title": "Workflow",
+    "section": "Example workflow",
+    "text": "Example workflow\n\nCollaboratively brainstorm\nPlan it with Fable (or the best model you have access to)\nRead and review the plan\nHave Codex review the plan (or at least review in a clean session)\nImplement with Sonnet or Kimi K3\nReview the implementation with Codex",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#live-demo",
+    "href": "slides/04-workflow.html#live-demo",
+    "title": "Workflow",
+    "section": "Live demo",
+    "text": "Live demo\n\nhttps://github.com/r-lib/testthat/issues/2328\nhttps://github.com/hadley/data-diff",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#your-turn-1",
+    "href": "slides/04-workflow.html#your-turn-1",
+    "title": "Workflow",
+    "section": "Your turn",
+    "text": "Your turn\nI have always wanted a package that provided the stringr API but without the stringi dependency. (This makes the package less good at handling a wide range of international text cases, but would be worth it for many common package development tasks.) This is now easily in scope for a frontier model.\nWork with your agent to come up with a design (no need to implement). What’s important to include? What can you skip? Start with an analysis of str_match() vs the base equivalents. Do you think you need a str_length() wrapper?\n(Or tackle a more complex task from your own package)",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#voice",
+    "href": "slides/04-workflow.html#voice",
+    "title": "Workflow",
+    "section": "Voice",
+    "text": "Voice\n\nSome people really like using voice inputs\nPick your favourite open source app\nLocal models are now very good at transcription\nFine to dump a stream of consciousness and let the agent figure it out\nBut good to ask for a plan to ensure that you’re both on the same page",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#r-cmd-check",
+    "href": "slides/04-workflow.html#r-cmd-check",
+    "title": "Workflow",
+    "section": "R CMD check",
+    "text": "R CMD check\n\nYour first CRAN submission goes through a manual review process that applies additional non-automated checks\nextrachecks documents what we know about these\nAsk your agent to read that README and prepare your package for submission\nYou should still think about it! (But this will get you 90% of the way there)",
+    "crumbs": [
+      "Workflow"
+    ]
+  },
+  {
+    "objectID": "slides/04-workflow.html#your-turn-2",
+    "href": "slides/04-workflow.html#your-turn-2",
+    "title": "Workflow",
+    "section": "Your turn",
+    "text": "Your turn\nGet your compliments package ready for submission to CRAN. What changed?",
+    "crumbs": [
+      "Workflow"
     ]
   }
 ]

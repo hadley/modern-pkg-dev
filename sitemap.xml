@@ -1,39 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hadley.github.io/modern-pkg-dev/setup.html</loc>
-    <lastmod>2026-11-28T23:41:08.407Z</lastmod>
+    <loc>https://hadley.github.io/modern-pkg-dev/slides/05-best-practices-feedback-loop.html</loc>
+    <lastmod>2026-11-30T01:39:25.112Z</lastmod>
   </url>
   <url>
-    <loc>https://hadley.github.io/modern-pkg-dev/modules/slides/05-workflow.html</loc>
-    <lastmod>2026-11-28T23:41:08.407Z</lastmod>
+    <loc>https://hadley.github.io/modern-pkg-dev/slides/03-agent-instructions.html</loc>
+    <lastmod>2026-11-30T01:39:25.112Z</lastmod>
   </url>
   <url>
-    <loc>https://hadley.github.io/modern-pkg-dev/modules/slides/03-agent-explainer.html</loc>
-    <lastmod>2026-11-28T23:41:08.407Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hadley.github.io/modern-pkg-dev/modules/slides/00-welcome.html</loc>
-    <lastmod>2026-11-28T23:41:08.407Z</lastmod>
+    <loc>https://hadley.github.io/modern-pkg-dev/slides/01-intro-ai.html</loc>
+    <lastmod>2026-11-30T01:39:25.112Z</lastmod>
   </url>
   <url>
     <loc>https://hadley.github.io/modern-pkg-dev/index.html</loc>
-    <lastmod>2026-11-28T23:41:08.406Z</lastmod>
+    <lastmod>2026-11-30T01:39:25.111Z</lastmod>
   </url>
   <url>
-    <loc>https://hadley.github.io/modern-pkg-dev/modules/01-positron-tour.html</loc>
-    <lastmod>2026-11-28T23:41:08.406Z</lastmod>
+    <loc>https://hadley.github.io/modern-pkg-dev/slides/00-welcome.html</loc>
+    <lastmod>2026-11-30T01:39:25.111Z</lastmod>
   </url>
   <url>
-    <loc>https://hadley.github.io/modern-pkg-dev/modules/slides/02-posit-assistant-intro.html</loc>
-    <lastmod>2026-11-28T23:41:08.407Z</lastmod>
+    <loc>https://hadley.github.io/modern-pkg-dev/slides/02-ai-for-package-development.html</loc>
+    <lastmod>2026-11-30T01:39:25.112Z</lastmod>
   </url>
   <url>
-    <loc>https://hadley.github.io/modern-pkg-dev/modules/slides/04-agent-instructions.html</loc>
-    <lastmod>2026-11-28T23:41:08.407Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hadley.github.io/modern-pkg-dev/modules/slides/06-best-practices-feedback-loop.html</loc>
-    <lastmod>2026-11-28T23:41:08.407Z</lastmod>
+    <loc>https://hadley.github.io/modern-pkg-dev/slides/04-workflow.html</loc>
+    <lastmod>2026-11-30T01:39:25.112Z</lastmod>
   </url>
 </urlset>

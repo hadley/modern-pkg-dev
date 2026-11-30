@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<link href="../../favicon.ico" rel="icon">
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-html/tabby.min.js"></script>
-<script src="../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<link href="../favicon.ico" rel="icon">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
   <title>Modern R Workflow (ft. Positron and AI) – Workflow</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,12 +35,12 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-7f3c138b31d6a462c3a2bfa0908effa7.css">
-  <link rel="stylesheet" href="../../styles.css">
-  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7f3c138b31d6a462c3a2bfa0908effa7.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
@@ -145,46 +145,8 @@
 <section id="goals" class="slide level2">
 <h2>Goals</h2>
 <ul>
-<li>Introduce/review the classic package development workflow</li>
 <li>Introduce key AI-powered workflows</li>
-<li>Show my workflow by fixing testthat issues 😂</li>
-</ul>
-</section>
-<section id="the-classic-workflow-is-unchanged" class="slide level2">
-<h2>The classic workflow is unchanged</h2>
-<ol type="1">
-<li>Write a function in <code>R/</code></li>
-<li><code>load_all()</code> (⌘⇧L) and try it in the console</li>
-<li>Create test file with <code>use_test()</code> then write tests</li>
-<li><code>test()</code> (⌘⇧T) and iterate until they pass</li>
-<li><code>document()</code> (⌘⇧D) to update docs</li>
-<li><code>check()</code> (⌘⇧E) at the end</li>
-<li>Restart R with ⌘⇧0</li>
-</ol>
-<p>(Windows/Linux: use Ctrl instead of ⌘)</p>
-</section>
-<section id="were-not-going-to-teach-the-details" class="slide level2">
-<h2>We’re not going to teach the details</h2>
-<p>In the past we’ve talked about the individual components in detail. I no longer think that’s worth teaching live. For example, you and your agent can figure out what expectations are available and how roxygen2 works in your own time 🙂</p>
-</section>
-<section id="your-turn" class="slide level2 your-turn">
-<h2>Your turn</h2>
-<p>Try out the workflow with your compliments package.</p>
-<ol type="1">
-<li>Start with a fresh Positron instance, and confirm you can’t run your <code>compliment()</code> function.</li>
-<li>Load the code and confirm that you can run the function now.</li>
-<li>Make a simple change, re-load, re-run and check that you see it in the output.</li>
-<li>Tweak the documentation, re-document, and look at the help.</li>
-<li>Edit a test so it fails, and check that you see the failure.</li>
-</ol>
-</section>
-<section id="what-changes-with-ai" class="slide level2">
-<h2>What changes with AI?</h2>
-<ul>
-<li><strong>Code</strong>: you describe it &amp; the agent writes it. Still really important to try it out interactively to see how it feels.</li>
-<li><strong>Tests</strong>: agents love to write tests. Your job is to steer towards minimalism.</li>
-<li><strong>Documentation</strong>: agents are fine for a first pass but human-to-human communication is possibly the most important activity you can engage in.</li>
-<li><strong>Check</strong>: <code>R CMD check</code> just as important but agents do a really good job at fixing any problems you find.</li>
+<li>Show my workflow by fixing some of my issues 😂</li>
 </ul>
 </section>
 <section id="general-principles" class="slide level2">
@@ -214,10 +176,10 @@
 <section id="example-workflow" class="slide level2">
 <h2>Example workflow</h2>
 <blockquote>
-<p>Fix <a href="https://github.com/r-lib/testthat/issues/2344" class="uri">https://github.com/r-lib/testthat/issues/2344</a></p>
+<p>Fix <a href="https://github.com/tidyverse/dplyr/issues/7786" class="uri">https://github.com/tidyverse/dplyr/issues/7786</a></p>
 </blockquote>
 <blockquote>
-<p>Fix <a href="https://github.com/r-lib/testthat/issues/2317" class="uri">https://github.com/r-lib/testthat/issues/2317</a></p>
+<p>Fix <a href="https://github.com/r-lib/rlang/issues/1649" class="uri">https://github.com/r-lib/rlang/issues/1649</a></p>
 </blockquote>
 </section>
 <section id="basic-advice" class="slide level2">
@@ -228,7 +190,7 @@
 <li>Can also be useful to let it run, smacking its head into the wall again and again and again until it eventually figures it out</li>
 </ul>
 </section>
-<section id="your-turn-1" class="slide level2 your-turn">
+<section id="your-turn" class="slide level2 your-turn">
 <h2>Your turn</h2>
 <p>Pick one (or more!) of the following:</p>
 <ul>
@@ -310,7 +272,7 @@
 <li><a href="https://github.com/hadley/data-diff" class="uri">https://github.com/hadley/data-diff</a></li>
 </ul>
 </section>
-<section id="your-turn-2" class="slide level2 your-turn">
+<section id="your-turn-1" class="slide level2 your-turn">
 <h2>Your turn</h2>
 <p>I have always wanted a package that provided the stringr API but without the stringi dependency. (This makes the package less good at handling a wide range of international text cases, but would be worth it for many common package development tasks.) This is now easily in scope for a frontier model.</p>
 <p>Work with your agent to come up with a design (no need to implement). What’s important to include? What can you skip? Start with an analysis of <code>str_match()</code> vs the base equivalents. Do you think you need a <code>str_length()</code> wrapper?</p>
@@ -340,7 +302,7 @@
 <li>You should still think about it! (But this will get you 90% of the way there)</li>
 </ul>
 </section>
-<section id="your-turn-3" class="slide level2 your-turn">
+<section id="your-turn-2" class="slide level2 your-turn">
 <h2>Your turn</h2>
 <p>Get your compliments package ready for submission to CRAN. What changed?</p>
 
@@ -354,19 +316,19 @@
 </div></div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>

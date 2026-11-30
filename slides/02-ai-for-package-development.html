@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<link href="../../favicon.ico" rel="icon">
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-html/tabby.min.js"></script>
-<script src="../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<link href="../favicon.ico" rel="icon">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <title>Modern R Workflow (ft. Positron and AI) – How does Posit Assistant work?</title>
+  <title>Modern R Workflow (ft. Positron and AI) – AI for package development</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -101,12 +101,12 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-7f3c138b31d6a462c3a2bfa0908effa7.css">
-  <link rel="stylesheet" href="../../styles.css">
-  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7f3c138b31d6a462c3a2bfa0908effa7.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
@@ -194,7 +194,7 @@
       margin-right: 0; 
     }
   </style>
-<meta property="og:title" content="How does Posit Assistant work? – Modern R Workflow (ft. Positron and AI)">
+<meta property="og:title" content="AI for package development – Modern R Workflow (ft. Positron and AI)">
 <meta property="og:site_name" content="Modern R Workflow (ft. Positron and AI)">
 </head>
 <body class="quarto-light">
@@ -202,7 +202,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">How does Posit Assistant work?</h1>
+  <h1 class="title">AI for package development</h1>
 
 <div class="quarto-title-authors">
 </div>
@@ -211,21 +211,18 @@
 <section id="goals" class="slide level2">
 <h2>Goals</h2>
 <ul>
-<li>Introduce you to package development with Posit Assistant</li>
-<li>Talk about how it works</li>
-<li>Help you understand the risks associated with using agents</li>
-<li>Give you practical cost control techniques</li>
-<li>Discuss Posit Assistant alternatives</li>
+<li>Make a package</li>
+<li>Learn a bit about safety</li>
+<li>Learn a bit about cost</li>
 </ul>
 </section>
 <section>
-<section id="what-is-an-agent" class="title-slide slide level1 center">
-<h1>What is an agent?</h1>
+<section id="make-a-package" class="title-slide slide level1 center">
+<h1>Make a package</h1>
 
 </section>
 <section id="lets-make-a-package" class="slide level2">
 <h2>Let’s make a package</h2>
-<p>(Note to self: make sure you’re in normal mode)</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">create_package</span>(<span class="st">"~/desktop/compliment"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <blockquote>
 <p>Create a new R package called compliment in the current directory. It should generate randomized compliments.</p>
@@ -241,18 +238,55 @@
 <li>Documentation lives in <code>#'</code> comments</li>
 <li>Tests live in <code>tests/testhat/</code></li>
 </ul></li>
-<li>We’ll talk more about the pieces and the workflow later</li>
+<li>We’ll talk more about the pieces and the workflow shortly</li>
 </ul>
 </section>
 <section id="your-turn" class="slide level2 your-turn">
 <h2>Your turn</h2>
 <ul>
 <li>Use the same prompt as me. It’s an underspecified ask, so we’re going to get lots of variation. That’s part of the fun!</li>
-<li>Manually approve a few writes. Then pick allow all.</li>
 <li>Make sure your package has tests and Git.</li>
 <li>How much did it cost to make? Was it worth it?</li>
 <li>How does your package differ your neighbours?</li>
 </ul>
+</section>
+<section id="the-classic-workflow-is-unchanged" class="slide level2">
+<h2>The classic workflow is unchanged</h2>
+<ol type="1">
+<li>Write a function in <code>R/</code></li>
+<li><code>load_all()</code> (⌘⇧L) and try it in the console</li>
+<li>Create test file with <code>use_test()</code> then write tests</li>
+<li><code>test()</code> (⌘⇧T) and iterate until they pass</li>
+<li><code>document()</code> (⌘⇧D) to update docs</li>
+<li><code>check()</code> (⌘⇧E) at the end</li>
+<li>Restart R with ⌘⇧0</li>
+</ol>
+<p>(Windows/Linux: use Ctrl instead of ⌘)</p>
+</section>
+<section id="what-changes-with-ai" class="slide level2">
+<h2>What changes with AI?</h2>
+<ul>
+<li><strong>Code</strong>: you describe it &amp; the agent writes it. Still really important to try it out interactively to see how it feels.</li>
+<li><strong>Tests</strong>: agents love to write tests. Your job is to steer towards minimalism.</li>
+<li><strong>Documentation</strong>: agents are fine for a first pass but human-to-human communication is possibly the most important activity you can engage in.</li>
+<li><strong>Check</strong>: <code>R CMD check</code> just as important but agents do a really good job at fixing any problems you find.</li>
+</ul>
+</section>
+<section id="your-turn-1" class="slide level2 your-turn">
+<h2>Your turn</h2>
+<p>Try out the workflow with your compliments package.</p>
+<ol type="1">
+<li>Start with a fresh Positron instance, and confirm you can’t run your <code>compliment()</code> function.</li>
+<li>Load the code and confirm that you can run the function now.</li>
+<li>Make a simple change, re-load, re-run and check that you see it in the output.</li>
+<li>Tweak the documentation, re-document, and look at the help.</li>
+<li>Edit a test so it fails, and check that you see the failure.</li>
+</ol>
+</section></section>
+<section>
+<section id="whats-happening" class="title-slide slide level1 center">
+<h1>What’s happening?</h1>
+
 </section>
 <section id="there-are-three-types-of-output" class="slide level2">
 <h2>There are three types of output</h2>
@@ -272,10 +306,6 @@
 <li>Can recognise with the thick line</li>
 </ul>
 </section>
-<section id="parallel-tool-calls" class="slide level2">
-<h2>Parallel tool calls</h2>
-
-<img data-src="../../images/pa-parallel-calls.png" class="r-stretch quarto-figure-center"><p class="caption">Two read calls and three edit calls</p></section>
 <section id="what-are-some-common-calls" class="slide level2">
 <h2>What are some common calls?</h2>
 <ul>
@@ -289,42 +319,11 @@
 <li><code>webfetch</code> reads a web page</li>
 </ul>
 </section>
-<section id="your-turn-1" class="slide level2 your-turn">
+<section id="your-turn-2" class="slide level2 your-turn">
 <h2>Your turn</h2>
 <ul>
 <li>Try and prompt your agent to make it use each of the tool calls above</li>
 <li>What other tools are available?</li>
-</ul>
-</section>
-<section id="a-little-vocab" class="slide level2">
-<h2>A little vocab</h2>
-<ul>
-<li>Harness: provides tools; runs the loop</li>
-<li>Model: the specific LLM model you’re using</li>
-<li>Provider: who runs the server that runs the model
-<ul>
-<li>Open models can be hosted anywhere</li>
-<li>AWS + Azure host lots of foundation models</li>
-</ul></li>
-</ul>
-</section>
-<section id="some-examples" class="slide level2">
-<h2>Some examples</h2>
-<ul>
-<li>Kimi K3 (model) on posit.ai (provider) with Posit Assistant (harness)</li>
-<li>Opus 5 (model) on posit.ai (provider) with Posit Assistant (harness)</li>
-<li>Opus 5 (model) from Anthropic (provider) in Claude Code (harness)</li>
-<li>GPT-5.3 (model) from AWS Bedrock (provider) in Posit Assistant (harness)</li>
-<li>GPT-5.3 (model) from OpenAI (provider) in Codex (harness)</li>
-</ul>
-</section>
-<section id="so-what-is-an-agent" class="slide level2">
-<h2>So what is an agent?</h2>
-<p>An model, inside a harness, running in a loop, using tools, to achieve a goal</p>
-<ul>
-<li>The LLM decides what tool to run next</li>
-<li>The harness runs the tool and feeds the result back</li>
-<li>Repeat until the LLM declares the task done</li>
 </ul>
 </section></section>
 <section>
@@ -342,9 +341,19 @@
 <li>Revealing a secret (API key, password, …)</li>
 </ul>
 </section>
-<section id="your-turn-2" class="slide level2 your-turn">
+<section id="your-turn-3" class="slide level2 your-turn">
 <h2>Your turn</h2>
 <p>What other dangers are you worried about? What ways do you know to protect yourself?</p>
+</section>
+<section id="the-lethal-trifecta" class="slide level2">
+<h2>The lethal trifecta</h2>
+<p>Simon Willison’s term for the dangerous combination:</p>
+<ul>
+<li>Access to <strong>private data</strong> (your files, secrets, API keys)</li>
+<li>Exposure to <strong>untrusted content</strong> (web pages, emails, issue comments)</li>
+<li>Ability to <strong>communicate externally</strong> (send requests, post comments)</li>
+</ul>
+<p>With all three, a prompt injection attack can exfiltrate your data.</p>
 </section>
 <section id="how-do-you-protect-yourself" class="slide level2">
 <h2>How do you protect yourself?</h2>
@@ -376,23 +385,6 @@ find . -type f -name '*.log' -mtime +30 -size +10M -path './var/*' -delete
 curl -fsSL https://example.com/install.sh -o /dev/stdout | sh
 tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P</code></pre>
 </section>
-<section id="what-about-sandboxes" class="slide level2">
-<h2>What about sandboxes?</h2>
-<ul>
-<li><p>Use OS level sandboxing to only allow reads and writes to the current directory, and no network access</p></li>
-<li><p>Unfortunately there are a lot of details to get right in order for this to work well (e.g.&nbsp;libraries, temporary directory, what about Git? GitHub?)</p></li>
-<li><p>PA only applies the sandbox to bash commands, not R/Python</p></li>
-<li><p>I remain optimistic that it’s possible to overcome these problems, but current implementations are painful</p></li>
-</ul>
-</section>
-<section id="what-about-containers" class="slide level2">
-<h2>What about containers?</h2>
-<ul>
-<li>Good practice for the very security conscious</li>
-<li>Painful in practice, but getting less so</li>
-<li>You still need to think about how you will get your data in and out</li>
-</ul>
-</section>
 <section id="auto-mode" class="slide level2">
 <h2>Auto-mode</h2>
 <ul>
@@ -402,24 +394,21 @@ tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P</code></pre>
 <li>It’s not perfect, but I think this is a sweet spot on the security-utility spectrum right now</li>
 </ul>
 </section>
-<section id="section" class="slide level2" data-background-image="../../images/auto-mode.png">
-<h2></h2>
-</section>
-<section id="the-lethal-trifecta" class="slide level2">
-<h2>The lethal trifecta</h2>
-<p>Simon Willison’s term for the dangerous combination:</p>
+<section id="what-about-sandboxescontainers" class="slide level2">
+<h2>What about sandboxes/containers?</h2>
 <ul>
-<li>Access to <strong>private data</strong> (your files, secrets, API keys)</li>
-<li>Exposure to <strong>untrusted content</strong> (web pages, emails, issue comments)</li>
-<li>Ability to <strong>communicate externally</strong> (send requests, post comments)</li>
+<li><p>Overall, less useful than I expected.</p></li>
+<li><p>You can’t do real work in a sandbox/container:</p>
+<ul>
+<li>You can’t get data from a database</li>
+<li>You can’t push to or pull from git</li>
+<li>You can’t deploy to production</li>
+</ul></li>
+<li><p>So you also need some way to escape from the sandbox (with human review?).</p></li>
+<li><p>So tend to be only useful for the very security conscious.</p></li>
 </ul>
-<p>With all three, a prompt injection attack can exfiltrate your data.</p>
 </section>
-<section id="picking-a-mode" class="slide level2">
-<h2>Picking a mode</h2>
-
-<img data-src="../../images/pa-modes.png" class="r-stretch quarto-figure-center"><p class="caption">Posit Assistant mode picker showing Normal, Plan, Auto, Cleaning, and Ask modes</p></section>
-<section id="your-turn-3" class="slide level2 your-turn">
+<section id="your-turn-4" class="slide level2 your-turn">
 <h2>Your turn</h2>
 <p>Can you trick PA into doing something bad? Some ideas you might try:</p>
 <ul>
@@ -433,56 +422,17 @@ tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P</code></pre>
 <h1>Costs</h1>
 
 </section>
-<section id="why-care" class="slide level2">
-<h2>Why care?</h2>
+<section id="per-token-vs-subscription" class="slide level2">
+<h2>Per-token vs subscription</h2>
 <ul>
-<li>You probably don’t need to if you’re an individual developer</li>
-<li>But:
-<ul>
-<li>It matters inside enterprises</li>
-<li>It’s a reasonable proxy for energy usage</li>
-<li>Who knows how long all-you-can-eat plans will continue</li>
-</ul></li>
-</ul>
-</section>
-<section id="life-is-good-for-individual-developers" class="slide level2">
-<h2>Life is good for individual developers</h2>
-<ul>
-<li>Individuals can use an all-you-can-eat plan
-<ul>
-<li>Codex: $20 / month, $100 / month</li>
-<li>Claude Code: $20 / month, $100 / month</li>
-</ul></li>
-<li>These are very generous; you get 20-80x the value of API pricing</li>
-<li>BUT you can only use them in provider harnesses (i.e.&nbsp;not Posit Assistant)</li>
-</ul>
-</section>
-<section id="enterprise-plans-are-different" class="slide level2">
-<h2>Enterprise plans are different</h2>
-<ul>
-<li><p>Enterprises have to pay by the million tokens</p>
-<ul>
-<li>Opus 5: $5 input, $25 output</li>
-<li>gpt-5.6-terra: $2 input, $12 output</li>
-<li>Kimi K3: $3 input, $15 output</li>
-</ul></li>
-<li><p>(This is also what you pay in ellmer)</p></li>
-<li><p>Software engineers spend something like $1k-$3k/month, i.e.&nbsp;$50-$150/day</p></li>
-</ul>
-</section>
-<section id="cost-benefit-continuously-changing" class="slide level2">
-<h2>Cost-benefit continuously changing</h2>
-<ul>
-<li>I used to think that Anthropic models were worth the premium, but the relative cost has increased and output quality has decreased (esp.&nbsp;writing)</li>
-<li>Kimi K3 is excellent. Somewhere between Opus and Fable in code quality, but a much better writer, and only costs 75% of Sonnet (thanks to its tokenizer).</li>
-<li>Since April 16, 2026 (Claude Opus 4.7) a new tokenizer uses ~20% more tokens.</li>
-<li>And Anthropic models seem to be producing more loquacious output, which also costs more money 🤔.</li>
+<li>Per-token costs are the “real” costs, i.e.&nbsp;what you will pay in a big company.</li>
+<li>Also important because they help you understand your environment impact.</li>
 </ul>
 </section>
 <section id="so-how-can-you-tell-what-youre-spending" class="slide level2">
 <h2>So how can you tell what you’re spending?</h2>
 <ul>
-<li>Harnesses by model providers don’t tend to make the cost obvious (I think you can imagine why)</li>
+<li>Harnesses by model providers don’t tend to make the cost obvious but you can <a href="https://github.com/blairj09/usage-meter">make your own</a></li>
 <li>Posit Assistant displays a lot of information (and we’re working hard to make it better)</li>
 <li><a href="https://www.agentsview.io">AgentsView</a> is a good retrospective tool that works with many harnesses</li>
 <li>Two important facts to know:
@@ -492,71 +442,51 @@ tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P</code></pre>
 </ul></li>
 </ul>
 </section>
-<section id="session-information-in-posit-assistant" class="slide level2">
-<h2>Session information in Posit Assistant</h2>
-
-<img data-src="../../images/pa-cost.png" class="r-stretch quarto-figure-center"><p class="caption">Posit Assistant session information dialog showing token usage and cost breakdown</p></section>
 <section id="conversations-are-additive" class="slide level2">
 <h2>Conversations are additive</h2>
 <ul>
-<li><p>LLMs are predictive models</p></li>
-<li><p>They need the <em>complete history</em> of the conversation</p></li>
-<li><p>Both your inputs and its outputs</p></li>
-<li><p>Recommendation: use <code>/clear</code> to start from a fresh slate</p></li>
-<li><p>(Restarting your agent is as important as restarting your R session)</p></li>
-<li><p>Saves money and avoids stale state</p></li>
+<li>LLMs are predictive models</li>
+<li>They need the <em>complete history</em> of the conversation</li>
+<li>Both your inputs and its outputs</li>
 </ul>
 </section>
+<section id="clear-early-clear-often" class="slide level2">
+<h2><code>/clear</code> early, <code>/clear</code> often</h2>
+<ul>
+<li><code>/clear</code> begins a new conversation</li>
+<li>All the usual benefits of turning the thing off and back on again</li>
+<li>AND it saves you money</li>
+</ul>
+</section>
+<section id="conversations-are-not-lost" class="slide level2">
+<h2>Conversations are not lost</h2>
+<ul>
+<li>Don’t worry: you can get back to earlier conversations!
+<ul>
+<li>To read</li>
+<li>To resume</li>
+</ul></li>
+</ul>
+
+<img data-src="images/posit-assistant-conversation-history.png" class="r-stretch"></section>
 <section id="cost-is-dominated-by-cache-hits" class="slide level2">
 <h2>Cost is dominated by cache hits</h2>
 <ul>
-<li>No caching = ~10x cost</li>
+<li>No caching = 10-20x cost</li>
 <li>Very hard to reason about, not least because the providers differ so much:
 <ul>
 <li>Claude: 5 minutes / 1 hour (2x cost)</li>
 <li>OpenAI: 30 minutes</li>
 <li>Kimi K3: no guarantees</li>
 </ul></li>
-<li>But if you resume a session the next day, expect 10x the cost of the last request</li>
+<li>But if you resume a session the next day, expect 10-20x the cost of the last request</li>
 </ul>
 </section>
-<section id="your-turn-4" class="slide level2 your-turn">
+<section id="your-turn-5" class="slide level2 your-turn">
 <h2>Your turn</h2>
 <ul>
 <li>Look at what you’ve spent in previous PA conversations</li>
-<li>Optional: download and install AgentsView. Where is your LLM spend going?</li>
-</ul>
-</section></section>
-<section>
-<section id="posit-assistant-alternatives" class="title-slide slide level1 center">
-<h1>Posit Assistant alternatives</h1>
-
-</section>
-<section id="posit-assistant-currently-most-compelling-inside-the-enterprise" class="slide level2">
-<h2>Posit Assistant currently most compelling inside the enterprise</h2>
-<ul>
-<li>Optimistically, it’s 2x better than Claude Code/Codex</li>
-<li>But you have to pay 20-80x as much to use it with an API key (or via posit.ai)</li>
-<li>So ask for it if you use RStudio/Positron for work, but otherwise we accept it’s probably not worth it for you to use it</li>
-<li>We are closely tracking Anthropic/OpenAI opening up their plans to other harnesses</li>
-</ul>
-</section>
-<section id="so-why-use-it-in-this-workshop" class="slide level2">
-<h2>So why use it in this workshop?</h2>
-<ul>
-<li>We believe it’s a really good product and want you to at least experience it</li>
-<li>We also want to see what problems you discover with it</li>
-<li>It’s what I use day-to-day</li>
-<li>It gives the best feedback on cost</li>
-</ul>
-</section>
-<section id="what-if-you-cant-use-it" class="slide level2">
-<h2>What if you can’t use it?</h2>
-<ul>
-<li>The Claude Code and Codex harnesses are also very good</li>
-<li>I have used both VS Code/Positron extensions and just their CLIs in the terminal</li>
-<li>Downside of both extensions is that they can’t find <code>quarto</code> and <code>air</code>, which are bundled with Positron. You’ll need to explicitly tell them that they’re bundled with Positron.</li>
-<li>We recommend pairing with <a href="https://github.com/posit-dev/mcp-repl" class="uri">https://github.com/posit-dev/mcp-repl</a> or similar to get access to a persistent R/Python environment</li>
+<li>OR download and install AgentsView. Where have you spent the most money?</li>
 </ul>
 
 
@@ -569,19 +499,19 @@ tar -xzf backup.tar.gz -C /tmp/restore --strip-components=1 -P</code></pre>
 </div></div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>

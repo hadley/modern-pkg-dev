@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<link href="../../favicon.ico" rel="icon">
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-html/tabby.min.js"></script>
-<script src="../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<link href="../favicon.ico" rel="icon">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <title>Modern R Workflow (ft. Positron and AI) – Intro to Posit Assistant</title>
+  <title>Modern R Workflow (ft. Positron and AI) – AGENTS.md and skills</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -34,13 +34,79 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-7f3c138b31d6a462c3a2bfa0908effa7.css">
-  <link rel="stylesheet" href="../../styles.css">
-  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7f3c138b31d6a462c3a2bfa0908effa7.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
@@ -128,7 +194,7 @@
       margin-right: 0; 
     }
   </style>
-<meta property="og:title" content="Intro to Posit Assistant – Modern R Workflow (ft. Positron and AI)">
+<meta property="og:title" content="AGENTS.md and skills – Modern R Workflow (ft. Positron and AI)">
 <meta property="og:site_name" content="Modern R Workflow (ft. Positron and AI)">
 </head>
 <body class="quarto-light">
@@ -136,142 +202,181 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Intro to Posit Assistant</h1>
+  <h1 class="title">AGENTS.md and skills</h1>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
-<section id="section" class="slide level2">
-<h2></h2>
-
-<img data-src="../../images/posit-assistant-basic.png" class="r-stretch"></section>
-<section id="posit-assistant-pa" class="slide level2">
-<h2>Posit Assistant (PA)</h2>
+<section id="two-ways-to-provide-additional-context" class="slide level2">
+<h2>Two ways to provide additional context</h2>
 <ul>
-<li><a href="https://assistant.posit.co/" class="uri">https://assistant.posit.co/</a></li>
-<li>An AI agent geared towards the needs of data scientists</li>
-<li>Works in Positron and RStudio</li>
-<li>Connects to your live R and Python sessions</li>
-</ul>
-</section>
-<section id="sign-in-to-a-provider" class="slide level2">
-<h2>Sign in to a provider</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><img data-src="../../images/posit-assistant-gear-configure-ai-providers.png" style="max-height: 520px;"></p>
-</div><div class="column" style="width:50%;">
-<p><img data-src="../../images/posit-assistant-configure-llm-providers.png" style="max-height: 520px;"></p>
-</div></div>
-<!-- Full-bleed image slide from the "Posit Team: Governance [AI]" deck -->
-</section>
-<section id="section-1" class="slide level2" data-background-image="../../images/posit-assistant-byo-model-provider.png" data-background-size="contain">
-<h2></h2>
-</section>
-<section id="is-this-thing-on" class="slide level2">
-<h2>Is this thing on?</h2>
-
-<img data-src="../../images/posit-assistant-hi.png" class="r-stretch"></section>
-<section id="all-the-things-you-will-confuse-posit-assistant-with" class="slide level2 smaller">
-<h2>All the things you will confuse Posit Assistant with</h2>
+<li><code>AGENTS.md</code> + skills</li>
+<li>Suggestion/advice not rules!</li>
+<li>Written in markdown</li>
+<li>Primary motivation:
 <ul>
-<li>Posit Assistant supersedes:
-<ul>
-<li>Positron Assistant, superseded now, going away Q4 2026.</li>
-<li>Databot, deprecated July 2026.</li>
-<li><a href="https://opensource.posit.co/blog/2026-06-11_history-of-posit-data-science-agents/">A brief and biased history of Posit data science agents</a>, June 2026 blog post by Joe Cheng</li>
+<li>Avoid repeating yourself across multiple conversations</li>
+<li>Save tokens by avoiding common wheel-spinning</li>
 </ul></li>
-<li>Posit Assistant can be used with many providers
-<ul>
-<li>Posit AI Pass is one of the supported providers</li>
-<li>Posit AI Pass lets you access many models through one subscription service</li>
-<li>Posit AI Pass was previously known as Posit AI (no pass)</li>
-</ul></li>
+<li>Difference is when they’re sent to the model</li>
 </ul>
 </section>
-<section id="choose-from-your-providers-models" class="slide level2">
-<h2>Choose from your provider’s models</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="../../images/posit-assistant-model-picker.png" class="quarto-figure quarto-figure-center" style="max-height: 540px;"></p>
-</figure>
-</div>
+<section>
+<section id="agents.md" class="title-slide slide level1 center">
+<h1><code>AGENTS.md</code></h1>
+
 </section>
-<section id="clear-early-clear-often" class="slide level2">
-<h2><code>/clear</code> early, <code>/clear</code> often</h2>
-<ul>
-<li><code>/clear</code> begins a new conversation</li>
-<li>All the usual benefits of turning the thing off and back on again</li>
-</ul>
-
-<img data-src="../../images/posit-assistant-clear.png" class="r-stretch"></section>
-<section id="conversations-are-not-lost" class="slide level2">
-<h2>Conversations are not lost</h2>
-<ul>
-<li>Don’t worry: you can get back to earlier conversations!
-<ul>
-<li>To read</li>
-<li>To resume</li>
-</ul></li>
-</ul>
-
-<img data-src="../../images/posit-assistant-conversation-history.png" class="r-stretch"></section>
-<section id="implicit-context-is-usually-enough" class="slide level2">
-<h2>Implicit context is usually “enough”</h2>
-<ul>
-<li>Posit Assistant knows, e.g.:
-<ul>
-<li>Which files you have open</li>
-<li>Which file is active</li>
-<li>Your current selection</li>
-<li>The current workspace/folder</li>
-</ul></li>
-<li>You rarely need to explicitly attach a file as context</li>
-<li>But there are ways to explicitly attach content:
-<ul>
-<li><a href="https://assistant.posit.co/docs/features/chat-features/">Chat Features: File Attachments</a></li>
-</ul></li>
-</ul>
+<section id="lets-make-a-package-take-two" class="slide level2">
+<h2>Let’s make a package (take two)</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">create_package</span>(<span class="st">"~/desktop/compliment2"</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>usethis<span class="sc">::</span><span class="fu">use_tidy_agents</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<blockquote>
+<p>Create a new R package called compliment in the current directory. It should generate randomized compliments.</p>
+</blockquote>
 </section>
-<section id="special-two-way-relationship-with-r-console" class="slide level2">
-<h2>Special two-way relationship with R console</h2>
-<ul>
-<li>PA sees and can drive the R session in your console</li>
-</ul>
-
-<img data-src="../../images/posit-assistant-r-session.png" class="r-stretch"></section>
 <section id="your-turn" class="slide level2 your-turn">
 <h2>Your turn</h2>
 <ul>
-<li>Experiment to probe how much PA knows about, e.g., the file you are looking at or your current selection</li>
-<li>Define a couple R objects then ask PA about them</li>
-<li>Prompt PA to create an R object and to mutate it</li>
-<li>Ask PA about itself or Positron to probe its self-knowledge</li>
+<li>Try it yourself. What differences do you notice in the workflow?</li>
+<li>Read <code>AGENTS.md</code>. What advice does it contain?</li>
 </ul>
-
+</section>
+<section id="project-level-agents.md" class="slide level2">
+<h2>Project level <code>AGENTS.md</code></h2>
+<ul>
+<li><code>AGENTS.md</code> in the project root</li>
+<li>Checked into git; shared with your whole team</li>
+<li>Applies to everything below it in the directory tree</li>
+</ul>
+</section>
+<section id="user-level-agents.md" class="slide level2">
+<h2>User level <code>AGENTS.md</code></h2>
+<ul>
+<li><code>~/.posit/assistant/AGENTS.md</code> (or elsewhere for your harness)</li>
+<li>Personal preferences that apply across all your projects</li>
+<li>Good place for pet peeves</li>
+<li>Project (generally) beats user when they conflict</li>
+<li>My <code>AGENTS.md</code></li>
+</ul>
+</section>
+<section id="what-belongs-there" class="slide level2">
+<h2>What belongs there?</h2>
+<ul>
+<li>Keep it minimal!</li>
+<li>Have you told an agent to do it three times? Put it in <code>AGENTS.md</code></li>
+<li><code>AGENTS.md</code> is included in every request and you’re paying for it</li>
+<li>Overfitting advice to one model will lead to worse results when the model inevitably changes (e.g.&nbsp;you can’t make Claude write good)</li>
+<li>Lots of text for a specialised purpose? Use a skill (up next)</li>
+</ul>
+</section>
+<section id="your-turn-1" class="slide level2 your-turn">
+<h2>Your turn</h2>
+<ul>
+<li>Share your personal customisations with your neighbour</li>
+</ul>
+<p>Then:</p>
+<ul>
+<li>Update the project <code>AGENTS.md</code> to record some specific conventions for this package</li>
+<li>e.g.: Use a strong Australian accent; give over-the-top compliments; pretend to be your favourite R developer</li>
+<li>Then ask it to update your code, or add a new function</li>
+</ul>
+</section></section>
+<section>
+<section id="skills" class="title-slide slide level1 center">
+<h1>Skills</h1>
 
 </section>
+<section id="your-turn-2" class="slide level2 your-turn">
+<h2>Your turn</h2>
+<p><code>use_tidy_agents()</code> includes three skills.</p>
+<ul>
+<li>What are they?</li>
+<li>How do you think they work?</li>
+<li>How can you tell when a skill is used? (Look at your chat history, or try asking your agent to deprecate a function.)</li>
+</ul>
+</section>
+<section id="what-is-a-skill" class="slide level2">
+<h2>What is a skill?</h2>
+<ul>
+<li>Formal definition at <a href="https://agentskills.io/" class="uri">https://agentskills.io/</a>, but IMO this is overwrought</li>
+<li>Two parts to a skill:
+<ul>
+<li><strong>When</strong> should you use it?</li>
+<li><strong>What</strong> do you need to do?</li>
+</ul></li>
+<li>All the “when”s are always sent to the model</li>
+<li>Agent loads the “what” on demand</li>
+</ul>
+</section>
+<section id="other-forms-of-skills" class="slide level2">
+<h2>Other forms of skills</h2>
+<ul>
+<li>Directory of markdown files with index/README</li>
+<li><a href="https://quarto.org/docs/websites/website-llms.html">Quarto website</a>
+<ul>
+<li>Use <code>llms-text: true</code></li>
+<li>Basic idea: <a href="https://design.tidyverse.org" class="uri">https://design.tidyverse.org</a></li>
+</ul></li>
+<li>R documentation</li>
+<li>R functions</li>
+</ul>
+</section>
+<section id="what-is-a-skill-really" class="slide level2">
+<h2>What is a skill <em>really</em>?</h2>
+<ul>
+<li>IMO 90% of the benefit of a skill is that writing down your process.</li>
+<li>I don’t use them much for R code because I have already written my processes down in books and the agents have read those books :)</li>
+</ul>
+</section>
+<section id="general-advice" class="slide level2">
+<h2>General advice</h2>
+<ul>
+<li>Hold on to them loosely</li>
+<li>Keep them personal, local, timely</li>
+<li>Write them when you need them; don’t write them prospectively</li>
+</ul>
+</section>
+<section id="creating-a-skill" class="slide level2">
+<h2>Creating a skill</h2>
+<ul>
+<li>Where do they live? I don’t know!</li>
+<li>Just ask an agent to create the file for you :)</li>
+<li>But don’t ask the agent to write the skill for you
+<ul>
+<li>Unless you’re using a smarter than usual model</li>
+<li>Or extracting important bits from a conversation</li>
+<li>Relatively little benefit to using same model to both write and read</li>
+</ul></li>
+</ul>
+</section>
+<section id="your-turn-3" class="slide level2 your-turn">
+<h2>Your turn</h2>
+<p>What’s a process that you perform regularly that you’d benefit from writing down?</p>
+
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p><a href="../../index.html">hadley.github.io/modern-pkg-dev</a></p>
+
 </div>
 </div></div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>

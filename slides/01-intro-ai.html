@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<link href="../../favicon.ico" rel="icon">
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-html/tabby.min.js"></script>
-<script src="../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<link href="../favicon.ico" rel="icon">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <title>Modern R Workflow (ft. Positron and AI) – Best practices feedback loop</title>
+  <title>Modern R Workflow (ft. Positron and AI) – Introduction to AI (with Positron)</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -35,12 +35,12 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-7f3c138b31d6a462c3a2bfa0908effa7.css">
-  <link rel="stylesheet" href="../../styles.css">
-  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7f3c138b31d6a462c3a2bfa0908effa7.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
@@ -128,7 +128,7 @@
       margin-right: 0; 
     }
   </style>
-<meta property="og:title" content="Best practices feedback loop – Modern R Workflow (ft. Positron and AI)">
+<meta property="og:title" content="Introduction to AI (with Positron) – Modern R Workflow (ft. Positron and AI)">
 <meta property="og:site_name" content="Modern R Workflow (ft. Positron and AI)">
 </head>
 <body class="quarto-light">
@@ -136,245 +136,263 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Best practices feedback loop</h1>
+  <h1 class="title">Introduction to AI (with Positron)</h1>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
-<section id="overview" class="slide level2">
-<h2>Overview</h2>
-<ul>
-<li>LLMs both amplify best practices, and make them more achievable</li>
-<li>As you improve tests and docs, it makes it easier for agents to work with your package</li>
-<li>Really good news for non-professional developers</li>
-<li>Do it as you go, and also useful as part of regular upkeep</li>
-</ul>
-</section>
-<section id="development-best-practices" class="slide level2">
-<h2>Development best practices</h2>
-<ul>
-<li>Git/GitHub</li>
-<li>Code style</li>
-<li>Testing</li>
-<li>Performance</li>
-<li>CI/CD</li>
-<li>Downstream &amp; upstream changes</li>
-</ul>
-</section>
 <section>
-<section id="git-github" class="title-slide slide level1 center">
-<h1>Git / GitHub</h1>
+<section id="model-context" class="title-slide slide level1 center">
+<h1>Model context</h1>
 
 </section>
-<section id="git" class="slide level2">
-<h2>Git</h2>
+<section id="three-companies-making-frontier-models" class="slide level2">
+<h2>Three companies making <strong>frontier</strong> models</h2>
 <ul>
-<li>Merge conflicts? Ask your agent to fix</li>
-<li>Commit messages? Ask your agent to write</li>
-<li>PR descriptions? Ask your agent to <strong>draft</strong></li>
-<li>Ask agent to use <code>git bisect</code> to figure out when something broke</li>
-<li>No reason for anyone not to use git</li>
+<li><strong>Claude</strong> (Anthropic): more expensive/smarter.<br>
+Bad at writing (but getting better)</li>
+<li><strong>ChatGPT</strong> (OpenAI): a bit cheaper/dumber.<br>
+Very strong at code review.</li>
+<li><strong>Gemini</strong> (Google): Recently regained frontier status with Gemini 4 series. Well priced.</li>
 </ul>
 </section>
-<section id="github-actions" class="slide level2">
-<h2>GitHub actions</h2>
+<section id="each-provider-sells-a-family-of-models" class="slide level2">
+<h2>Each provider sells a family of models</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Provider</th>
+<th>Frontier</th>
+<th>Flagship</th>
+<th>Balanced</th>
+<th>Fast &amp; cheap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anthropic</td>
+<td>Claude Fable 5.2</td>
+<td>Claude Opus 5.5</td>
+<td>Claude Sonnet 5.5</td>
+<td>Claude Haiku 5.5</td>
+</tr>
+<tr class="even">
+<td>OpenAI</td>
+<td>GPT-6.2 Astra</td>
+<td>GPT-6.2 Sol</td>
+<td>GPT-6.1 Terra</td>
+<td>GPT-6 Luna</td>
+</tr>
+<tr class="odd">
+<td>Google</td>
+<td>—</td>
+<td>Gemini 4 Carbon</td>
+<td>Gemini 4 Neon</td>
+<td>Gemini 4 Hydrogen</td>
+</tr>
+</tbody>
+</table>
+<div class="footer">
+<p>Columns aligned by price</p>
+</div>
+</section>
+<section id="prices-are-sort-of-aligned" class="slide level2">
+<h2>Prices are sort of aligned</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Provider</th>
+<th>Frontier</th>
+<th>Flagship</th>
+<th>Balanced</th>
+<th>Fast &amp; cheap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anthropic</td>
+<td>$8 / $40</td>
+<td>$4 / $20</td>
+<td>$2 / $10</td>
+<td>$0.10 / $0.50</td>
+</tr>
+<tr class="even">
+<td>OpenAI</td>
+<td>$8 / $40</td>
+<td>$2 / $10</td>
+<td>$1 / $5</td>
+<td>$0.10 / $0.50</td>
+</tr>
+<tr class="odd">
+<td>Google</td>
+<td>—</td>
+<td>$4 / $20</td>
+<td>$3 / $15</td>
+<td>$1.50 / $7.50</td>
+</tr>
+</tbody>
+</table>
+<div class="footer">
+<p>Per million tokens (input / output), November 2026</p>
+</div>
+</section>
+<section id="open-models-show-promise" class="slide level2">
+<h2>Open models show promise</h2>
 <ul>
-<li>Agents know more about writing GitHub actions than I do</li>
-<li><code>use_github_action()</code> for common stuff</li>
-<li>Use agents for anything custom</li>
-<li>Agents are also great at fixing problems thus revealed</li>
-<li>Great for your data scraping projects too!</li>
+<li>Generally seem to be 6-9 months behind frontier; now good enough for programming.</li>
+<li>I use <strong>Kimi K3</strong>; I find Opus 5.5 a little smarter but noticeably more expensive.</li>
+<li>Running these locally requires an expensive computer ($500k for Kimi K3), but competition means costs for hosted tokens are cheaper.</li>
 </ul>
 </section>
-<section id="usethis-functions" class="slide level2">
-<h2>usethis functions</h2>
-<ul>
-<li>All that said, I still use the usethis family of functions for working with PRs</li>
-<li>Especially <code>pr_init()</code>, <code>pr_fetch()</code> and <code>pr_finish()</code></li>
-<li>Even when the project isn’t in R!</li>
-</ul>
-</section></section>
-<section>
-<section id="code-style" class="title-slide slide level1 center">
-<h1>Code style</h1>
-
+<section id="the-pareto-frontier-no-model-is-better-for-cheaper" class="slide level2">
+<h2>The <strong>Pareto frontier</strong>: no model is better for cheaper</h2>
+<img data-src="images/pareto-frontier.svg" class="r-stretch">
 </section>
-<section id="just-use-air" class="slide level2">
-<h2>Just use air</h2>
-<ul>
-<li>No longer worth manually enforcing a coding style</li>
-<li>Just use <code>air</code></li>
-<li>Get started with <code>usethis::use_air()</code> + <code>Air: format workspace file</code></li>
-<li>Our <code>AGENTS.md</code> reminds the agent to use it</li>
-<li>Try <a href="https://t-kalinowski.github.io/yamark/">yamark</a> or <a href="https://panache.bz">panache</a> for markdown/Quarto</li>
-</ul>
+<section id="but-benchmaxxing-erodes-trust" class="slide level2">
+<h2>But <strong>benchmaxxing</strong> erodes trust</h2>
+<img data-src="images/benchmaxxing.png" class="r-stretch">
+<div class="footer">
+<p>Source: <a href="https://maxxbench.unlap.ai/research/why-maxxbench/">MaxxBench: why MaxxBench?</a></p>
+</div>
 </section>
-<section id="agents-love-comments" class="slide level2">
-<h2>Agents love comments</h2>
+<section id="model-vs-provider-vs-harness" class="slide level2">
+<h2>Model vs provider vs harness</h2>
 <ul>
-<li>Agents (esp.&nbsp;Claude) LOVE to write wordy comments</li>
-<li>Sometimes the comments are useful; often they are not</li>
-<li>Code-comment mismatch just as dangerous with agents since they’ll often just believe the comment</li>
-<li>I’ve had relatively little success prompting this behaviour away</li>
-<li>Better luck with prompt to remove (esp with non-Claude model)</li>
-</ul>
-</section>
-<section id="commenting-best-practices" class="slide level2">
-<h2>Commenting best practices</h2>
+<li><strong>Model</strong>: the specific LLM model you’re using</li>
+<li><strong>Provider</strong>: who runs the server that runs the model
 <ul>
-<li>Comments should explain the why</li>
-<li>Comments shouldn’t need to explain the what. If you can’t understand the code, refactor it.</li>
-<li>Comments don’t need to give the entire history that led to a decision</li>
-</ul>
-</section>
-<section id="more-smaller-files" class="slide level2">
-<h2>More smaller files</h2>
-<ul>
-<li>Agents can more easily load just the context they need with smaller, well-named files</li>
-<li>If you have very large files, ask to break them up
-<ul>
-<li>If you can easily see a good category, ask for that</li>
-<li>Otherwise brainstorm together to come up with a good solution</li>
-<li>For complicated moves, ask for a summary table and a todo list</li>
+<li>Open models can be hosted anywhere</li>
+<li>AWS + Azure host lots of foundation models</li>
 </ul></li>
-<li>Good file names are really important!</li>
-</ul>
-</section></section>
-<section>
-<section id="unit-testing" class="title-slide slide level1 center">
-<h1>Unit testing</h1>
-
-</section>
-<section id="agents-love-to-write-tests" class="slide level2">
-<h2>Agents love to write tests</h2>
-<ul>
-<li>Generally don’t need to explicitly ask for them</li>
-<li>(Assuming you have tests already set up e.g.&nbsp;with <code>use_testthat()</code>)</li>
-<li>Explicitly request code coverage</li>
-<li>May want to explicitly request TDD (i.e.&nbsp;write the test first)</li>
+<li><strong>Harness</strong>: the UI that you interact with</li>
 </ul>
 </section>
-<section id="your-job-is-to" class="slide level2">
-<h2>Your job is to:</h2>
+<section id="pricing-models" class="slide level2">
+<h2>Pricing models</h2>
 <ul>
-<li>Keep them well organised
+<li><strong>Subscription</strong>
 <ul>
-<li>“Tests for R/{foo}.R should live in tests/testthat/test-{foo}.R”</li>
+<li>Only available to individuals and small companies</li>
+<li>Generally must use the harness made by your provider</li>
+<li>Very generously priced; you pay 2-10% of the actual cost</li>
 </ul></li>
-<li>Keep them fast
+<li><strong>Per-token</strong>
 <ul>
-<li>“Run the tests in parallel”</li>
-<li>“Use SlowReporter and speed up the slowest tests”</li>
-<li>“Compare coverage before and after”</li>
-</ul></li>
-<li>Keep them minimal
-<ul>
-<li>“Carefully consider the tests and remove any that are no longer necessary”</li>
+<li>Only option for API access and within enterprises</li>
+<li>Much closer to the real cost</li>
+<li>Useful proxy for your environmental impact</li>
 </ul></li>
 </ul>
 </section>
-<section id="test-coverage" class="slide level2">
-<h2>Test coverage</h2>
+<section id="some-examples" class="slide level2">
+<h2>Some examples</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Provider</th>
+<th>Harness</th>
+<th>Pricing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kimi K3</td>
+<td>Posit AI pass</td>
+<td>Posit Assistant</td>
+<td>Subscription</td>
+</tr>
+<tr class="even">
+<td>Opus 5.5</td>
+<td>Posit AI pass</td>
+<td>Posit Assistant</td>
+<td>Subscription</td>
+</tr>
+<tr class="odd">
+<td>Opus 5.5</td>
+<td>Anthropic</td>
+<td>Claude Code</td>
+<td>Subscription</td>
+</tr>
+<tr class="even">
+<td>Opus 5.5</td>
+<td>Anthropic</td>
+<td>Posit Assistant</td>
+<td>Per-token</td>
+</tr>
+<tr class="odd">
+<td>Opus 5.5</td>
+<td>AWS Bedrock</td>
+<td>Posit Assistant</td>
+<td>Per-token</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="your-turn" class="slide level2 your-turn">
+<h2>Your turn</h2>
+<p>Discuss with your neighbours:</p>
 <ul>
-<li>Previously 100% test coverage was not worth it</li>
-<li>Probably worth reconsidering now</li>
-<li>You can ask an agent to do this</li>
+<li>What provider do you currently use? Why?</li>
+<li>What model do you mostly use? Why?</li>
+<li>What harness do you use? Why?</li>
 </ul>
 </section>
-<section id="test-hygiene" class="slide level2">
-<h2>Test hygiene</h2>
+<section id="picking-a-modelproviderharness" class="slide level2">
+<h2>Picking a model/provider/harness</h2>
 <ul>
-<li>Agents generally produce tests with good hygiene
+<li>Per-token pricing:
 <ul>
-<li>Tests should not produce output</li>
-<li>Each test should be standalone function</li>
+<li><a href="https://posit.ai">Posit AI pass</a> + Positron Assistant</li>
+<li><a href="https://openrouter.ai">OpenRouter</a> + Positron Assistant</li>
 </ul></li>
-<li>But they will also copy bad patterns in existing code</li>
-<li>Easier than ever to fix!</li>
-<li>Might tell your agent to read <code>?testthat::set_state_inspector</code></li>
+<li>Subscriptions:
+<ul>
+<li>Claude + Positron console</li>
+<li>Codex + Positron console</li>
+</ul></li>
 </ul>
 </section>
-<section id="local_-functions" class="slide level2">
-<h2><code>local_</code> functions</h2>
+<section id="posit-assistant-pa" class="slide level2">
+<h2>Posit Assistant (PA)</h2>
 <ul>
-<li>Agents not great at spotting opportunities for code de-duplication</li>
-<li>You may want to explicitly tell it to create <a href="https://r-pkgs.org/testing-advanced.html#create-and-destroy-a-local-useful_thing"><code>local_</code></a> helpers.</li>
-</ul>
-</section></section>
-<section>
-<section id="performance" class="title-slide slide level1 center">
-<h1>Performance</h1>
-
-</section>
-<section id="overview-1" class="slide level2">
-<h2>Overview</h2>
-<ul>
-<li>LLMs are very good at improving the performance of code</li>
-<li>They are better than me at reading the results of <code>RProf()</code></li>
-<li>They are better than me at writing C/C++ code</li>
-<li>They are not very good at experimental design</li>
-<li>They are not very good at managing complexity/performance tradeoffs</li>
+<li><a href="https://assistant.posit.co/" class="uri">https://assistant.posit.co/</a></li>
+<li>Harness geared towards the needs of data scientists</li>
+<li>Works in Positron and RStudio</li>
+<li>Connects to your live R and Python sessions</li>
+<li>Best cost display</li>
+<li>Works with any per-token plan or our <a href="https://posit.ai">Posit AI pass</a></li>
 </ul>
 </section>
-<section id="prompting" class="slide level2">
-<h2>Prompting</h2>
+<section id="positron-another-harnesses" class="slide level2">
+<h2>Positron + another harnesses</h2>
+<p><a href="https://opensource.posit.co/blog/2026-11-04_positron-mcp/" class="uri">https://opensource.posit.co/blog/2026-11-04_positron-mcp/</a></p>
 <ul>
-<li>Always start by ensuring test coverage is good so you don’t accidentally break existing behaviour</li>
-<li>“Make XXX faster”</li>
-<li>Ensure it records its work</li>
-<li>Request both microbenchmarks and meaningful user actions</li>
-<li>Pay attention!</li>
+<li>Use whatever you already use</li>
+<li>But it can also do things in Positron for you</li>
+<li>(If it can’t find <code>quarto</code> or <code>air</code>, which are bundled with Positron, just tell it that they’re bundled.)</li>
 </ul>
 </section>
-<section id="cc" class="slide level2">
-<h2>C/C++</h2>
-<ul>
-<li>Previously C++ (via Rcpp/cpp11) had good balance of effort vs.&nbsp;results</li>
-<li>Now for small amounts of compiled code, pure C has no dependencies and LLMs are good at writing it</li>
-<li>You will need to give it hints as to latest C API</li>
-<li>I spent an hour or so updating <a href="http://hadley.github.io/r-internals/" class="uri">http://hadley.github.io/r-internals/</a></li>
-</ul>
-</section></section>
-<section>
-<section id="downstream-upstream" class="title-slide slide level1 center">
-<h1>Downstream &amp; upstream</h1>
-
-</section>
-<section id="downstream-changes" class="slide level2">
-<h2>Downstream changes</h2>
-<ul>
-<li>You made a backward incompatible change or want to help people handle deprecations?</li>
-<li>Ask your agent to do it!</li>
-<li><a href="https://blog.davisvaughan.com/posts/2026-01-09-claude-200-pull-requests/" class="uri">https://blog.davisvaughan.com/posts/2026-01-09-claude-200-pull-requests/</a></li>
-</ul>
-</section>
-<section id="upstream-changes" class="slide level2">
-<h2>Upstream changes</h2>
-<ul>
-<li>You can now use these skills to fix problems upstream that might have previously been out of reach</li>
-<li>The primary drawback of this is maintainer overload</li>
-<li>Your job is to bring your human judgement and expertise into play</li>
-<li>Be upfront about AI usage</li>
-<li>Spend human time on communication</li>
-<li>Don’t be a meat proxy</li>
-</ul>
-</section></section>
-<section>
-<section id="your-turn" class="title-slide slide level1 center">
-<h1>Your turn</h1>
-
+<section id="not-positron-another-harness" class="slide level2">
+<h2>Not-Positron + another harness</h2>
+<p>If you’re doing data science, you’ll probably want something like <a href="https://posit-dev.github.io/mcp-console/">mcp-console</a> to create a persistent session.</p>
 </section>
 <section id="your-turn-1" class="slide level2 your-turn">
 <h2>Your turn</h2>
-<p>Take this opportunity to experiment with these workflows for your own work!</p>
-</section>
-<section id="survey" class="slide level2">
-<h2>Survey</h2>
-<p><a href="http://pos.it/conf26-workshop-survey" class="uri">http://pos.it/conf26-workshop-survey</a></p>
-<center>
-<img data-src="images/survey-qr.svg" width="300">
-</center>
+<p>Make sure that you’re set up either with Posit Assistant or <a href="https://opensource.posit.co/blog/2026-11-04_positron-mcp">another harness</a> within Positron. Then:</p>
+<ul>
+<li>Experiment to figure what the agent knows about your current environment, e.g., the file you are looking at or your current selection.</li>
+<li>Define a couple R objects then ask your agent about them.</li>
+<li>Create a simple shiny app that counts button presses, and ask your agent to click the button.</li>
+</ul>
 
 
 </section></section>
@@ -386,19 +404,19 @@
 </div></div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>
