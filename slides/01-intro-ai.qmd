@@ -77,8 +77,8 @@ Source: [MaxxBench: why MaxxBench?](https://maxxbench.unlap.ai/research/why-maxx
 
 | Model | Provider | Harness | Pricing |
 |---|---|---|---|
-| Kimi K3 | Posit AI pass | Posit Assistant | Subscription |
-| Opus 5.5 | Posit AI pass | Posit Assistant | Subscription |
+| Kimi K3 | Posit AI Pass | Posit Assistant | Subscription |
+| Opus 5.5 | Posit AI Pass | Posit Assistant | Subscription |
 | Opus 5.5 | Anthropic | Claude Code | Subscription |
 | Opus 5.5 | Anthropic | Posit Assistant | Per-token |
 | Opus 5.5 | AWS Bedrock | Posit Assistant | Per-token |
@@ -94,8 +94,8 @@ Discuss with your neighbours:
 ## Picking a model/provider/harness
 
 * Per-token pricing:
-  * [Posit AI pass](https://posit.ai) + Positron Assistant
-  * [OpenRouter](https://openrouter.ai) + Positron Assistant
+  * [Posit AI Pass](https://posit.ai) + Posit Assistant
+  * [OpenRouter](https://openrouter.ai) + Posit Assistant
 
 * Subscriptions:
   * Claude + Positron console
@@ -108,7 +108,7 @@ Discuss with your neighbours:
 * Works in Positron and RStudio
 * Connects to your live R and Python sessions
 * Best cost display
-* Works with any per-token plan or our [Posit AI pass](https://posit.ai)
+* Works with any per-token plan or our [Posit AI Pass](https://posit.ai)
 
 ## Positron + another harnesses
 

@@ -11,12 +11,12 @@ website:
   favicon: favicon.ico
   site-url: https://hadley.github.io/modern-pkg-dev
   title: "Modern R Workflow (ft. Positron and AI)"
-  description: "A one day workshop at posit::conf(2026) on modern R development practices, AI-assisted coding, and Positron."
+  description: "A one-day workshop at posit::conf(2026) on modern R development practices, AI-assisted coding, and Positron."
   repo-url: https://github.com/hadley/modern-pkg-dev
   page-footer:
     center:
       - icon: github
-        aria-label: Github
+        aria-label: GitHub
         href: https://github.com/hadley/modern-pkg-dev
     right: "This page is built with 💙 and [Quarto](https://quarto.org/)."
   open-graph: true

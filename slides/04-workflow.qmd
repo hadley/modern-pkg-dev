@@ -21,7 +21,7 @@ title: "Workflow"
 * Very low stakes: Implement it
 * Low stakes: Plan it, then implement it
 * Medium stakes: Plan it, review the plan, implement it, review the implementation
-* High stakes: Design it, then repeat cycles above
+* High stakes: Design it, then repeat the cycles above
 :::
 
 # Low-stakes tasks
@@ -54,7 +54,7 @@ Pay attention! Try to read everything it does.
 * Then, tell it when to commit
 * Then, let it commit by itself, but you do the PR
 * Then, let it make the whole PR
-* (But again NEVER force AI slop on another human's eyeballs)
+* (But again, NEVER force AI slop on another human's eyeballs)
 
 (This workflow advice can go in your personal `AGENTS.md`)
 
@@ -105,7 +105,7 @@ Pay attention! Try to read everything it does.
 
 ## Your turn {.your-turn}
 
-I have always wanted a package that provided the stringr API but without the stringi dependency. (This makes the package less good at handling a wide range of international text cases, but would be worth it for many common package development tasks.) This is now easily in scope for a frontier model.
+I have always wanted a package that provided the stringr API but without the stringi dependency. (This would make the package less good at handling a wide range of international text cases, but it would be worth it for many common package development tasks.) This is now easily in scope for a frontier model.
 
 Work with your agent to come up with a design (no need to implement). What's important to include? What can you skip? Start with an analysis of `str_match()` vs the base equivalents. Do you think you need a `str_length()` wrapper?
 
@@ -116,7 +116,7 @@ Work with your agent to come up with a design (no need to implement). What's imp
 ## Voice
 
 * Some people really like using voice inputs
-* Pick your favourite open source app
+* Pick your favourite open-source app
 * Local models are now very good at transcription
 * Fine to dump a stream of consciousness and let the agent figure it out
 * But good to ask for a plan to ensure that you're both on the same page

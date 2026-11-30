@@ -4,10 +4,10 @@ title: "Best practices feedback loop"
 
 ## Overview
 
-* LLMs both amplify best practices, and make them more achievable
-* As you improve tests and docs, it makes it easier for agents to work with your package
+* LLMs both amplify best practices and make them more achievable
+* As you improve tests and docs, you make it easier for agents to work with your package
 * Really good news for non-professional developers
-* Do it as you go, and also useful as part of regular upkeep
+* Do it as you go; it's also useful as part of regular upkeep
 
 ## Development best practices
 
@@ -21,15 +21,16 @@ title: "Best practices feedback loop"
 # Git / GitHub
 
 ## Git
+
 * Merge conflicts? Ask your agent to fix
 * Commit messages? Ask your agent to write
 * PR descriptions? Ask your agent to **draft**
-* Ask agent to use `git bisect` to figure out when something broke
+* Ask your agent to use `git bisect` to figure out when something broke
 * No reason for anyone not to use git
 
-## GitHub actions
+## GitHub Actions
 
-* Agents know more about writing GitHub actions than I do
+* Agents know more about writing GitHub Actions than I do
 * `use_github_action()` for common stuff
 * Use agents for anything custom
 * Agents are also great at fixing problems thus revealed
@@ -47,7 +48,7 @@ title: "Best practices feedback loop"
 
 * No longer worth manually enforcing a coding style
 * Just use `air`
-* Get started with `usethis::use_air()` + `Air: format workspace file`
+* Get started with `usethis::use_air()` + `Air: Format Workspace Folder`
 * Our `AGENTS.md` reminds the agent to use it
 * Try [yamark](https://t-kalinowski.github.io/yamark/) or [panache](https://panache.bz) for markdown/Quarto
 
@@ -57,7 +58,7 @@ title: "Best practices feedback loop"
 * Sometimes the comments are useful; often they are not
 * Code-comment mismatch just as dangerous with agents since they'll often just believe the comment
 * I've had relatively little success prompting this behaviour away
-* Better luck with prompt to remove (esp with non-Claude model)
+* Better luck with a prompt to remove them (esp. with a non-Claude model)
 
 ## Commenting best practices
 
@@ -79,7 +80,7 @@ title: "Best practices feedback loop"
 ## Agents love to write tests
 
 * Generally don't need to explicitly ask for them
-* (Assuming you have tests already set up e.g. with `use_testthat()`)
+* (Assuming you have tests already set up, e.g. with `use_testthat()`)
 * Explicitly request code coverage
 * May want to explicitly request TDD (i.e. write the test first)
 
@@ -96,7 +97,7 @@ title: "Best practices feedback loop"
 
 ## Test coverage
 
-* Previously 100% test coverage was not worth it
+* Previously, 100% test coverage was not worth it
 * Probably worth reconsidering now
 * You can ask an agent to do this
 
@@ -104,7 +105,7 @@ title: "Best practices feedback loop"
 
 * Agents generally produce tests with good hygiene
   * Tests should not produce output
-  * Each test should be standalone function
+  * Each test should be self-contained
 * But they will also copy bad patterns in existing code
 * Easier than ever to fix!
 * Might tell your agent to read `?testthat::set_state_inspector`
@@ -119,7 +120,7 @@ title: "Best practices feedback loop"
 ## Overview
 
 * LLMs are very good at improving the performance of code
-* They are better than me at reading the results of `RProf()`
+* They are better than me at reading the results of `Rprof()`
 * They are better than me at writing C/C++ code
 * They are not very good at experimental design
 * They are not very good at managing complexity/performance tradeoffs
@@ -134,17 +135,17 @@ title: "Best practices feedback loop"
 
 ## C/C++
 
-* Previously C++ (via Rcpp/cpp11) had good balance of effort vs. results
+* Previously C++ (via Rcpp/cpp11) had a good balance of effort vs. results
 * Now for small amounts of compiled code, pure C has no dependencies and LLMs are good at writing it
-* You will need to give it hints as to latest C API
-* I spent an hour or so updating <http://hadley.github.io/r-internals/>
+* You will need to give it hints as to the latest C API
+* I spent an hour or so updating <https://hadley.github.io/r-internals/>
 
 # Downstream & upstream
 
 ## Downstream changes
 
-* You made a backward incompatible change or want to help people handle deprecations?
-* Ask your agent to do it! 
+* You made a backward-incompatible change or want to help people handle deprecations?
+* Ask your agent to do it!
 * <https://blog.davisvaughan.com/posts/2026-01-09-claude-200-pull-requests/>
 
 ## Upstream changes

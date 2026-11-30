@@ -10,7 +10,7 @@ title: "AGENTS.md and skills"
 * Primary motivation:
   * Avoid repeating yourself across multiple conversations
   * Save tokens by avoiding common wheel-spinning
-* Difference is when they're sent to the model
+* The difference is when they're sent to the model
 
 # `AGENTS.md`
 
