@@ -13,8 +13,8 @@ In this workshop, I'll give an update on the package development tooling that I 
 | Time          | Activity                                                                                            |
 | :------------ | :--------------------------------------------------------------------------------------------------- |
 | 13:30 - 13:45 | [Welcome and setup](slides/00-welcome.qmd)                                                                    |
-| 13:45 - 15:00 | [Introduction to AI (with Positron)](slides/01-intro-ai.qmd)<br>[How do agents work?](slides/02-ai-for-package-development.qmd) |
+| 13:45 - 15:00 | [Introduction to AI (with Positron)](slides/01-intro-ai.qmd)<br>[AI for package development](slides/02-ai-for-package-development.qmd) |
 | 15:00 - 15:30 | *Catered break*                                                                                       |
-| 15:30 - 17:00 | [Skills and AGENTS.md](slides/03-agent-instructions.qmd)<br>[Workflow](slides/04-workflow.qmd)<br>[Best practices feedback loop](slides/05-best-practices-feedback-loop.qmd) |
+| 15:30 - 17:00 | [AGENTS.md and skills](slides/03-agent-instructions.qmd)<br>[Workflow](slides/04-workflow.qmd)<br>[Best practices feedback loop](slides/05-best-practices-feedback-loop.qmd) |
 
 {{< include _license.md >}}
